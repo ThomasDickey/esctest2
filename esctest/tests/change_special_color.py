@@ -2,7 +2,7 @@ import esccmd
 import escio
 from esclog import LogInfo
 from escutil import AssertEQ, AssertTrue, knownBug
-from escutil import GetIndexedColors
+from escutil import ReadSpecialColor, ReadSpecialColorAlt
 
 class ChangeSpecialColorTests(object):
   """Color reporting is documented for special colors in two ways: using mode
@@ -16,24 +16,21 @@ class ChangeSpecialColorTests(object):
   @knownBug(terminal="iTerm2beta", reason="Color reporting not implemented.", shouldTry=False)
   def test_ChangeSpecialColor_Multiple(cls):
     """OSC 4 ; c1 ; spec1 ; s2 ; spec2 ; ST"""
-    offset = GetIndexedColors()
     esccmd.ChangeSpecialColor("0",
                               "rgb:f0f0/f0f0/f0f0",
                               "1",
                               "rgb:f0f0/0000/0000")
     esccmd.ChangeSpecialColor("0", "?", "1", "?")
-    AssertEQ(escio.ReadOSC("4"), ";" + str(offset) + ";rgb:f0f0/f0f0/f0f0")
-    AssertEQ(escio.ReadOSC("4"), ";" + str(offset + 1) + ";rgb:f0f0/0000/0000")
+    AssertEQ(ReadSpecialColor("0"), "rgb:f0f0/f0f0/f0f0")
+    AssertEQ(ReadSpecialColor("1"), "rgb:f0f0/0000/0000")
 
     esccmd.ChangeSpecialColor("0",
                               "rgb:8080/8080/8080",
                               "1",
                               "rgb:8080/0000/0000")
     esccmd.ChangeSpecialColor("0", "?", "1", "?")
-    AssertEQ(escio.ReadOSC("4"), ";" + str(offset) + ";rgb:8080/8080/8080")
-    s = escio.ReadOSC("4")
-    LogInfo("Read: " + s)
-    AssertEQ(s, ";" + str(offset + 1) + ";rgb:8080/0000/0000")
+    AssertEQ(ReadSpecialColor("0"), "rgb:8080/8080/8080")
+    AssertEQ(ReadSpecialColor("1"), "rgb:8080/0000/0000")
 
   @classmethod
   @knownBug(terminal="iTerm2", reason="Color reporting not implemented.", shouldTry=False)
@@ -45,8 +42,8 @@ class ChangeSpecialColorTests(object):
                                "1",
                                "rgb:f0f0/0000/0000")
     esccmd.ChangeSpecialColor2("0", "?", "1", "?")
-    AssertTrue(escio.ReadOSC("5") in [";0;rgb:f0f0/f0f0/f0f0"])
-    AssertTrue(escio.ReadOSC("5") in [";1;rgb:f0f0/0000/0000"])
+    AssertEQ(ReadSpecialColorAlt("0"),"rgb:f0f0/f0f0/f0f0")
+    AssertEQ(ReadSpecialColorAlt("1"), "rgb:f0f0/0000/0000")
 
     esccmd.ChangeSpecialColor2("0",
                                "rgb:8080/8080/8080",
@@ -60,11 +57,9 @@ class ChangeSpecialColorTests(object):
 
   @classmethod
   def doChangeSpecialColorTest(cls, c, value, rgb):
-    offset = GetIndexedColors()
     esccmd.ChangeSpecialColor(c, value)
     esccmd.ChangeSpecialColor(c, "?")
-    s = escio.ReadOSC("4")
-    AssertEQ(s, ";" + str(int(c) + offset) + ";rgb:" + rgb)
+    AssertEQ(ReadSpecialColor(c), "rgb:" + rgb)
 
   @classmethod
   def doChangeSpecialColorTest2(cls, c, value, rgb):

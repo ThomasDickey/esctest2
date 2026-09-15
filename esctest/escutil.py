@@ -220,6 +220,23 @@ def GetIndexedColors():
       gNumIndexedColors = 16
   return gNumIndexedColors
 
+def ReadSpecialColor(n):
+  index = GetIndexedColors()
+  reply = escio.ReadOSC("4")
+  chomp = ";" + str(int(n) + index) + ";"
+  final = reply[len(chomp):]
+  AssertTrue(reply.startswith(chomp))
+  AssertTrue(len(final) > 0)
+  return final
+
+def ReadSpecialColorAlt(n):
+  reply = escio.ReadOSC("5")
+  chomp = ";" + str(int(n)) + ";"
+  final = reply[len(chomp):]
+  AssertTrue(reply.startswith(chomp))
+  AssertTrue(len(final) > 0)
+  return final
+
 def AssertVTLevel(minimum, reason):
   """Checks that the vtLevel is at least minimum.
 
