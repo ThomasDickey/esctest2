@@ -31,7 +31,7 @@ class BrokenTest(Exception):
     super(BrokenTest, self).__init__(reason)
 
 class InsufficientVTLevel(Exception):
-  def __init(self, actualLevel, minimumLevel):
+  def __init__(self, actualLevel, minimumLevel):
     reason = "Terminal implements VT level %d but %d is needed." % (
         actualLevel, minimumLevel)
     super(InsufficientVTLevel, self).__init__(reason)
@@ -59,7 +59,7 @@ class Point(object):
     return not self.__eq__(other)
 
   def __hash__(self):
-    return self.__dict__
+    return hash((self.__dict__))
 
 
 class Size(object):
@@ -85,7 +85,7 @@ class Size(object):
     return not self.__eq__(other)
 
   def __hash__(self):
-    return self.__dict__
+    return hash((self.__dict__))
 
 
 class Rect(object):

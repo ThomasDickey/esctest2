@@ -26,23 +26,24 @@ def Raise(e):
   if not escargs.args.force:
     raise e
 
-def AssertGE(actual, expected):
+def HaveAsserted():
   global gHaveAsserted
   gHaveAsserted = True
+
+def AssertGE(actual, expected):
+  HaveAsserted()
   if actual < expected:
     Raise(esctypes.TestFailure(actual, expected))
 
 def AssertEQ(actual, expected):
-  global gHaveAsserted
-  gHaveAsserted = True
+  HaveAsserted()
   if actual != expected:
     Raise(esctypes.TestFailure(actual, expected))
 
 def AssertTrue(value, details=None):
   if escargs.args.force:
     return
-  global gHaveAsserted
-  gHaveAsserted = True
+  HaveAsserted()
   if value is not True:
     Raise(esctypes.TestFailure(value, True, details))
 
@@ -220,6 +221,73 @@ def GetIndexedColors():
       gNumIndexedColors = 16
   return gNumIndexedColors
 
+# Referring to DEC 070 and various reference manuals, DCS is used in responses
+# to these controls:
+#
+# DECCIR    - cursor information report (DECPSR)
+# DECCTR    - color table report (DECTSR)
+# DECRQCRA  - request checksum of rectangular area (DECCKSR)
+# DECRQSS   - request selection or setting (DECRPSS)
+# DECRQTSR  - terminal state report (DECTSR)
+# DECTABSR  - tab stop report (DECPSR)
+#
+# xterm adds a few:
+# XTGETTCAP - request termcap/terminfo string
+# XTGETXRES - request resource values 
+# XTVERSION - report xterm name and version 
+#
+# These reports are similar, with a prefix, payload and string terminator.
+# There are two shared formats, and two distinct formats.  But in each case,
+# the report begins with a decimal integer, followed by an intermediate
+# character, and then a single character:
+#
+# DECPSR -
+# DECCIR:     DCS 1 $ u Pt ST
+# DECTABSR:   DCS 2 $ u Pt ST 
+#
+# DECTSR -
+# DECRQTSR:   DCS 1 $ s Pt ST
+# DECCTR:     DCS 2 $ s Pt ST
+#
+# DECRQCRA:   DCS Pi ! ~ Pt ST
+# DECRQSS:    DCS 1 $ r Pt ST
+#
+# The decimal integer is known in each case. For DECRQCRA it is determined by
+# the application (for best practice "0" should be disallowed).
+#
+# The form of the data Pt differs, requiring validation by the caller.
+# DECRQCRA:   hexadecimal digits
+# DECRQSS:    decimal integers separated by ";"
+# DECTABSR:   decimal integers separated by "/"
+# DECCTR:     decimal integers separated by "/" (group) and ";" (in-group)
+#
+# There are a few other DCS responses which do not fit into this pattern, by
+# omitting the decimal integer:
+# DECRPTUI ("!|" prefix)
+# DECRPFK  ('"}' prefix)
+# DECRPAK  ('"~' prefix)
+#
+# Also, DECRQUPSS uses the leading number in a different manner, e.g., as a
+# an indication of the data contained in the response.
+def ReadDeviceControl(prefix):
+  AssertTrue(len(prefix) >= 3)
+  marker = len(prefix) - 2
+  number = int(prefix[:marker])
+  AssertTrue(number > 0)
+  AssertTrue(IntermediateChar(prefix[marker]))
+  result = escio.ReadDCS()
+  AssertTrue(len(result) > len(prefix))  # raise an error if no content
+  status = result[:len(prefix)]
+  AssertTrue(status == prefix)
+  return result[len(prefix):]
+
+def ReadGraphicRendition(rectangle):
+  """Read SGR-style response."""
+  esccmd.XTREPORTSGR(rectangle)
+  report = escio.ReadCSI("m")
+  LogDebug("SGR attributes in %s: %s" % (str(rectangle), str(report)))
+  return report
+
 def ReadSpecialColor(n):
   index = GetIndexedColors()
   reply = escio.ReadOSC("4")
@@ -237,6 +305,20 @@ def ReadSpecialColorAlt(n):
   AssertTrue(len(final) > 0)
   return final
 
+def ReadSelectionOrSetting(cmd,expect=''):
+  """Issue DECRQSS and check response DECRPSS.  Optionally (if 'expect' is not
+  empty) compare against the expected response."""
+  AssertTrue(len(cmd) > 0)
+  esccmd.DECRQSS(cmd)
+  result = escio.ReadDCS()
+  AssertTrue(len(result) >= 3)  # raise an error if no status
+  status = result[:3]
+  if status != "1$r":
+    AssertEQ(result, "0$r")     # raise an error if misformatted
+  if expect != '':
+    AssertEQ(result, "1$r" + expect + cmd)
+  return result[3:]
+
 def AssertVTLevel(minimum, reason):
   """Checks that the vtLevel is at least minimum.
 
@@ -251,9 +333,11 @@ def AssertVTLevel(minimum, reason):
 def PrintableChar(c):
   return c if ord(' ') <= c <= ord('~') else '?'
 
+def IntermediateChar(c):
+  return True if ord(' ') <= ord(c) <= ord('/') else False
+
 def AssertScreenCharsInRectEqual(rect, expected_lines):
-  global gHaveAsserted
-  gHaveAsserted = True
+  HaveAsserted()
 
   AssertVTLevel(4, "checksum")
 
@@ -361,7 +445,7 @@ def vtLevel(minimum):
 
 def intentionalDeviationFromSpec(terminal, reason):
   """Decorator for a method indicating that what it tests deviates from the
-  sepc and why."""
+  spec and why."""
   def decorator(func):
     @functools.wraps(func)
     def func_wrapper(self, *args, **kwargs):

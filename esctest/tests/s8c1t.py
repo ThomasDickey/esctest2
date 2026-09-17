@@ -5,6 +5,7 @@ import escio
 from escutil import AssertEQ
 from escutil import AssertScreenCharsInRectEqual
 from escutil import GetCursorPosition
+from escutil import ReadSelectionOrSetting
 from escutil import knownBug
 from escutil import optionRequired
 from escutil import vtLevel
@@ -36,11 +37,10 @@ class S8C1TTests(object):
     esccmd.DECSTBM(5, 6)
     escio.use8BitControls = True
     escio.Write(S8C1T)
-    esccmd.DECRQSS("r")
-    result = escio.ReadDCS()
+    result = ReadSelectionOrSetting('r')
     escio.Write(S7C1T)
     escio.use8BitControls = False
-    AssertEQ(result, "1$r5;6r")
+    AssertEQ(result, "5;6r")
 
   @classmethod
   @vtLevel(4)

@@ -89,7 +89,7 @@ class ILTests(object):
   @vtLevel(4)
   def test_IL_RespectsScrollRegion(self):
     """When IL is invoked while the cursor is within the scroll region, lines
-    within the scroll regions hould be scrolled down; lines within should
+    within the scroll regions should be scrolled down; lines within should
     remain unaffected."""
     self.prepare_region()
     esccmd.IL()

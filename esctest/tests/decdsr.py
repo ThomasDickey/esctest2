@@ -1,6 +1,6 @@
 import esccmd
 import escio
-from escutil import AssertEQ, AssertTrue, knownBug, vtLevel
+from escutil import AssertEQ, AssertTrue, knownBug, vtLevel, ReadDeviceControl
 from esctypes import Point
 
 class DECDSRTests(object):
@@ -63,7 +63,7 @@ class DECDSRTests(object):
   @vtLevel(2)
   @knownBug(terminal="iTerm2", reason="Not implemented.")
   def test_DECDSR_DSRUDKLocked(cls):
-    """Tests if user-defined keys are locked or unlocked. The allowed repsonses are:
+    """Tests if user-defined keys are locked or unlocked. The allowed responses are:
       CSI ? Pn n
     Where Pn is:
       20 - Unlocked
@@ -171,8 +171,8 @@ class DECDSRTests(object):
   def test_DECDSR_DECCKSR(cls):
     """Get checksum of macros. This test assumes it's always 0."""
     esccmd.DECDSR(Ps=esccmd.DSR_MEMORY_CHECKSUM, Pid=123)
-    value = escio.ReadDCS()
-    AssertEQ(value, "123!~0000")
+    value = ReadDeviceControl('123!~')
+    AssertEQ(value, "0000")
 
   @classmethod
   @vtLevel(4)
@@ -188,7 +188,7 @@ class DECDSRTests(object):
   @vtLevel(4)
   @knownBug(terminal="iTerm2", reason="Not implemented.")
   def test_DECDSR_DSRMultipleSessionStatus(cls):
-    """Checks on the status of multiple sessons. SSU refers to some proprietary
+    """Checks on the status of multiple sessions. SSU refers to some proprietary
     DEC technology that multilexes multiple sessions over a single link using
     the "TDSMP" protocol. Lots of detail here:
     http://paperlined.org/apps/terminals/control_characters/TDSMP.html

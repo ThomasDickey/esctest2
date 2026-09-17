@@ -829,6 +829,15 @@ def VPR(Ps=None):
     params = [Ps]
   escio.WriteCSI(params=params, final="e")
 
+def XTREPORTSGR(rectangle):
+  """Report selected graphic rendition (XTREPORTSGR), xterm.  The response is
+  an SGR sequence which contains the attributes which are common to all cells
+  in a rectangle."""
+  escio.WriteCSI(params=rectangle.params(),
+                 intermediate='#',
+                 final='|',
+                 requestsReport=True)
+
 def XTERM_RESTORE(Ps=None):
   """Restore given DEC private mode parameters."""
   if Ps is None:
@@ -871,5 +880,5 @@ def ReverseWraparound():
   test_BS_ReverseWrapGoesToBottom.
   '''
   if escargs.args.xterm_reverse_wrap >= 383:
-    return XTREVWRAP2	# since xterm 383
-  return XTREVWRAP	# since xterm 380
+    return XTREVWRAP2   # since xterm 383
+  return XTREVWRAP      # since xterm 380
