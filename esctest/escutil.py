@@ -336,6 +336,21 @@ def PrintableChar(c):
 def IntermediateChar(c):
   return True if ord(' ') <= ord(c) <= ord('/') else False
 
+def AssertCharHasSGR(coords, wanted, unwanted=[]):
+  """Checks that the cell at the given coordinates contains at least the
+  wanted SGR codes and none of the unwanted codes."""
+  HaveAsserted()
+  params = ReadGraphicRendition(Rect(coords.x(),
+                                     coords.y(),
+                                     coords.x(),
+                                     coords.y()))
+  for code in wanted:
+    if code not in params:
+      Raise(esctypes.GraphicRenditionException(coords, params, wanted, unwanted))
+  for code in unwanted:
+    if code in params:
+      Raise(esctypes.GraphicRenditionException(coords, params, wanted, unwanted))
+
 def AssertScreenCharsInRectEqual(rect, expected_lines):
   HaveAsserted()
 

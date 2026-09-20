@@ -11,6 +11,12 @@ class BadResponse(Exception):
     message = "Bad response from server. Expected '%s' but got '%s'" % (expected, actual)
     super(BadResponse, self).__init__(message)
 
+class GraphicRenditionException(Exception):
+  def __init__(self, point, actual, wanted, unwanted):
+    message = "Graphic rendition failed at %s.\nActual: %s\nWanted: %s\nUnwanted: %s" % (
+        str(point), str(actual), str(wanted), str(unwanted))
+    super(GraphicRenditionException, self).__init__(message)
+
 class TestFailure(Exception):
   def __init__(self, actual, expected, details=None):
     message = "Test failed: expected '%s' but got '%s'" % (str(expected), str(actual))

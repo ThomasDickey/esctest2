@@ -141,11 +141,13 @@ SGR_BLINK_FAST                      = 6
 SGR_INVERSE                         = 7
 SGR_CONCEALED                       = 8
 SGR_CROSSED_OUT                     = 9
+# SGR 10 to 20 select fonts
 SGR_UNDERLINE_DOUBLE                = 21
 SGR_RESET_BOLD                      = 22
 SGR_RESET_ITALICS                   = 23
 SGR_RESET_UNDERLINE                 = 24
 SGR_RESET_BLINK                     = 25
+# SGR 26 is "reserved for proportional spacing"
 SGR_RESET_INVERSE                   = 27
 SGR_RESET_CONCEALED                 = 28
 SGR_RESET_CROSSED_OUT               = 29

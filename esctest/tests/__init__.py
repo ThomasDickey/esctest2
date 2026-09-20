@@ -145,6 +145,7 @@ from tests.rm import RMTests
 from tests.s8c1t import S8C1TTests
 from tests.scorc import SCORCTests
 from tests.sd import SDTests
+from tests.sgr import SGRTests
 from tests.sm import SMTests
 from tests.sm_title import SMTitleTests
 from tests.sos import SOSTests
@@ -223,6 +224,7 @@ tests = [
     S8C1TTests,
     SCORCTests,
     SDTests,
+    SGRTests,
     SMTests,
     SMTitleTests,
     SOSTests,
