@@ -2,6 +2,7 @@ import os
 import select
 import sys
 import tty
+from termios import tcflush, TCIOFLUSH
 
 from esc import ESC, BEL
 import escargs
@@ -132,13 +133,31 @@ def WriteOSC(params, bel=False, requestsReport=False):
 def WriteDCS(introducer, params):
   Write(DCS() + introducer + params + ST())
 
+def StringifyCSIsubParam(param):
+  if param is None:
+    return ""
+  elif type(param) is list:
+    return ":".join(map(StringifyCSIsubParam, param))
+  return str(param)
+
+def StringifyCSIParam(param):
+  if param is None:
+    return ""
+  elif type(param) is list:
+    return ";".join(map(StringifyCSIsubParam, param))
+  return str(param)
+
+def DestringifyCSIParam(param):
+  if len(param) == 0:
+    return None
+  elif ':' in param:
+    subparams = param.split(":")
+    return list(map(DestringifyCSIParam, subparams))
+  return int(param)
+
 def WriteCSI(prefix="", params=[], intermediate="", final="", requestsReport=False):
   if len(final) == 0:
     raise esctypes.InternalError("final must not be empty")
-  def StringifyCSIParam(p):
-    if p is None:
-      return ""
-    return str(p)
   str_params = list(map(StringifyCSIParam, params))
 
   # Remove trailing empty args
@@ -191,9 +210,9 @@ def ReadCSI(expected_final, expected_prefix=None):
 
   while True:
     if c == ";":
-      params.append(int(current_param))
+      params.append(DestringifyCSIParam(current_param))
       current_param = ""
-    elif '0' <= c <= '9':
+    elif '0' <= c <= '9' or c == ':':
       current_param += c
     else:
       # Read all the final characters, asserting they match.
@@ -208,10 +227,10 @@ def ReadCSI(expected_final, expected_prefix=None):
       if current_param == "":
         params.append(None)
       else:
-        params.append(int(current_param))
+        params.append(DestringifyCSIParam(current_param))
       break
     c = read(1)
-  LogDebug("ReadCSI parameters: " + ";".join(map(str,params)))
+  LogDebug("ReadCSI parameters: " + StringifyCSIParam(params))
   return params
 
 def ReadDCS():
@@ -245,3 +264,6 @@ def read(n):
       raise esctypes.InternalError("Timeout waiting to read.")
     s += escoding.to_string(os.read(f, 1))
   return s
+
+def IoFlush():
+  tcflush(sys.stdin, TCIOFLUSH)

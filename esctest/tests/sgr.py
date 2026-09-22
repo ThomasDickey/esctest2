@@ -22,6 +22,42 @@ class SGRTests(object):
                      [esccmd.SGR_RESET],
                      [sm, rm])
 
+  @classmethod
+  def indexedFG(cls, color):
+    return f"{esccmd.SGR_FG_EXTEND}:{esccmd.SGR_EXTEND_INDEXED}:{color}"
+
+  @classmethod
+  def indexedBG(cls, color):
+    return f"{esccmd.SGR_BG_EXTEND}:{esccmd.SGR_EXTEND_INDEXED}:{color}"
+
+  @classmethod
+  def directFormat(cls, color, space = None):
+    result = f":{color[0]}:{color[1]}:{color[2]}"
+    if space is not None:
+      result = f"{space}{result}"
+    return result
+
+  @classmethod
+  def directFG(cls, color, space = None):
+    data = cls.directFormat(color, space)
+    return f"{esccmd.SGR_FG_EXTEND}:{esccmd.SGR_EXTEND_DIRECT}:{data}"
+
+  @classmethod
+  def directBG(cls, color, space = None):
+    data = cls.directFormat(color, space)
+    return f"{esccmd.SGR_BG_EXTEND}:{esccmd.SGR_EXTEND_DIRECT}:{data}"
+
+  @classmethod
+  def checkPoint(cls, expect, x, y):
+    if len(expect) > 1:
+      AssertCharHasSGR(
+        Point(x, y),
+        [esccmd.SGR_RESET, expect])
+    else:
+      AssertCharHasSGR(
+        Point(x, y),
+        [esccmd.SGR_RESET] + expect)
+
   @vtLevel(1)
   def test_SGR_Bold(self):
     """Tests bold."""
@@ -88,3 +124,80 @@ class SGRTests(object):
                                 esccmd.SGR_UNDERLINE_DOUBLE,
                                 esccmd.SGR_RESET_UNDERLINE)
 
+  def test_SGR_IndexedForeground(self):
+    """Tests indexed foreground color support."""
+    colors = [0, 7, 8, 15, 16, 87, 88, 255]
+    for color in colors:
+      param = self.indexedFG(color)
+      esccmd.SGR(param)
+      escio.Write("x")
+    x = 1
+    for color in colors:
+      param = self.indexedFG(color)
+      if color < 8:
+        expect = [30 + color]
+      elif color < 16:
+        expect = [90 + color - 8]
+      else:
+        expect = [esccmd.SGR_FG_EXTEND, esccmd.SGR_EXTEND_INDEXED, color]
+      self.checkPoint(expect, x, 1)
+      x += 1
+
+  def test_SGR_IndexedBackground(self):
+    """Tests indexed foreground color support."""
+    colors = [0, 7, 8, 15, 16, 87, 88, 255]
+    for color in colors:
+      param = self.indexedBG(color)
+      esccmd.SGR(param)
+      escio.Write("x")
+    x = 1
+    for color in colors:
+      param = self.indexedBG(color)
+      if color < 8:
+        expect = [40 + color]
+      elif color < 16:
+        expect = [100 + color - 8]
+      else:
+        expect = [esccmd.SGR_BG_EXTEND, esccmd.SGR_EXTEND_INDEXED, color]
+      self.checkPoint(expect, x, 1)
+      x += 1
+
+  def test_SGR_DirectForeground_Default(self):
+    """Tests direct color foreground with default colorspace."""
+    color = [127, 0, 255]
+    param = self.directFG(color)
+    esccmd.SGR(param)
+    escio.Write("x")
+    AssertCharHasSGR(
+        Point(1, 1),
+        [[esccmd.SGR_FG_EXTEND, esccmd.SGR_EXTEND_DIRECT, None] + color])
+
+  def test_SGR_DirectBackground_Default(self):
+    """Tests direct color background with default colorspace."""
+    color = [127, 0, 255]
+    param = self.directBG(color)
+    esccmd.SGR(param)
+    escio.Write("x")
+    AssertCharHasSGR(
+        Point(1, 1),
+        [[esccmd.SGR_BG_EXTEND, esccmd.SGR_EXTEND_DIRECT, None] + color])
+
+  def test_SGR_DirectForeground_Explicit(self):
+    """Tests direct color foreground with explicit colorspace."""
+    color = [127, 0, 255]
+    param = self.directFG(color, "2")
+    esccmd.SGR(param)
+    escio.Write("x")
+    AssertCharHasSGR(
+        Point(1, 1),
+        [[esccmd.SGR_FG_EXTEND, esccmd.SGR_EXTEND_DIRECT, 2] + color])
+
+  def test_SGR_DirectBackground_Explicit(self):
+    """Tests direct color background with explicit colorspace."""
+    color = [127, 0, 255]
+    param = self.directBG(color, "3")
+    esccmd.SGR(param)
+    escio.Write("x")
+    AssertCharHasSGR(
+        Point(1, 1),
+        [[esccmd.SGR_BG_EXTEND, esccmd.SGR_EXTEND_DIRECT, 3] + color])

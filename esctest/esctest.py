@@ -39,6 +39,7 @@ def shutdown():
 
 def reset():
   '''Reset terminal to known state, at the beginning of each unit test.'''
+  escio.IoFlush()                 # discard pending I/O
   esccmd.DECSCL(60 + esc.vtLevel, 1)
 
   escio.use8BitControls = False
