@@ -4,7 +4,7 @@ import escio
 from escutil import AssertEQ, GetCursorPosition, vtLevel
 from esctypes import Point
 
-class TBCTests(object):
+class TBCTests():
 
   @classmethod
   @vtLevel(1)

@@ -3,7 +3,7 @@ import escio
 from escutil import AssertScreenCharsInRectEqual, vtLevel
 from esctypes import Rect
 
-class DCSTests(object):
+class DCSTests():
 
   @classmethod
   @vtLevel(4)

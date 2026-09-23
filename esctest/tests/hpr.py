@@ -9,7 +9,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class HPRTests(object):
+class HPRTests():
 
   @classmethod
   @knownBug(terminal="iTerm2", reason="Not implemented")

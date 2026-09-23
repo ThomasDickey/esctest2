@@ -12,7 +12,7 @@ import escio
 from escutil import AssertScreenCharsInRectEqual, GetScreenSize, vtLevel
 from esctypes import Point, Rect
 
-class REPTests(object):
+class REPTests():
 
   @classmethod
   @vtLevel(4)

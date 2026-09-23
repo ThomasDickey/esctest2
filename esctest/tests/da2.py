@@ -4,7 +4,7 @@ import esccmd
 import escio
 from escutil import AssertEQ, AssertGE
 
-class DA2Tests(object):
+class DA2Tests():
 
   @classmethod
   def handleDA2Response(cls):

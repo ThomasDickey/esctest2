@@ -7,7 +7,7 @@ from escutil import Point
 from escutil import Rect
 from escutil import vtLevel
 
-class DECALNTests(object):
+class DECALNTests():
 
   @classmethod
   @vtLevel(4)

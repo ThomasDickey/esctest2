@@ -3,7 +3,7 @@ import esccmd
 import escio
 from escutil import AssertEQ, AssertGE, AssertTrue, knownBug
 
-class DATests(object):
+class DATests():
 
   @classmethod
   def handleDAResponse(cls):

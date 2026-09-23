@@ -4,7 +4,7 @@ import esccmd
 import escio
 from escutil import AssertTrue, knownBug, optionRequired
 
-class DECIDTests(object):
+class DECIDTests():
 
   @classmethod
   @knownBug(terminal="iTerm2", reason="Not implemented.", shouldTry=False)

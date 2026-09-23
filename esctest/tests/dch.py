@@ -4,7 +4,7 @@ import escio
 from esctypes import Point, Rect
 from escutil import AssertScreenCharsInRectEqual, vtLevel
 
-class DCHTests(object):
+class DCHTests():
 
   @classmethod
   @vtLevel(4)

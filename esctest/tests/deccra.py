@@ -9,7 +9,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class DECCRATests(object):
+class DECCRATests():
   """Copy rectangular area."""
 
   @classmethod

@@ -4,7 +4,7 @@ import escio
 from esctypes import Point, Rect
 from escutil import AssertScreenCharsInRectEqual, GetScreenSize, vtLevel
 
-class DLTests(object):
+class DLTests():
 
   @classmethod
   def prepare(cls):

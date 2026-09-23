@@ -57,7 +57,7 @@ import escio
 # Set bracketed paste mode - Requires user interaction.
 
 # TODO: test DECANM. It sets the font to USASCII and sets VT100 mode
-class DECSETTests(object):
+class DECSETTests():
 
   @classmethod
   @vtLevel(4)

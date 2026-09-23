@@ -4,45 +4,45 @@ class ChecksumException(Exception):
         "\n".join(list(map(str, points))),
         "\n".join(actual),
         "\n".join(expected))
-    super(ChecksumException, self).__init__(message)
+    super().__init__(message)
 
 class BadResponse(Exception):
   def __init__(self, actual, expected):
     message = "Bad response from server. Expected '%s' but got '%s'" % (expected, actual)
-    super(BadResponse, self).__init__(message)
+    super().__init__(message)
 
 class GraphicRenditionException(Exception):
   def __init__(self, point, actual, wanted, unwanted):
     message = "Graphic rendition failed at %s.\nActual: %s\nWanted: %s\nUnwanted: %s" % (
         str(point), str(actual), str(wanted), str(unwanted))
-    super(GraphicRenditionException, self).__init__(message)
+    super().__init__(message)
 
 class TestFailure(Exception):
   def __init__(self, actual, expected, details=None):
     message = "Test failed: expected '%s' but got '%s'" % (str(expected), str(actual))
     if details is not None:
       message += ". " + details
-    super(TestFailure, self).__init__(message)
+    super().__init__(message)
 
 class InternalError(Exception):
   def __init__(self, message):
-    super(InternalError, self).__init__(message)
+    super().__init__(message)
 
 class KnownBug(Exception):
   def __init__(self, reason):
-    super(KnownBug, self).__init__(reason)
+    super().__init__(reason)
 
 class BrokenTest(Exception):
   def __init__(self, reason):
-    super(BrokenTest, self).__init__(reason)
+    super().__init__(reason)
 
 class InsufficientVTLevel(Exception):
   def __init__(self, actualLevel, minimumLevel):
     reason = "Terminal implements VT level %d but %d is needed." % (
         actualLevel, minimumLevel)
-    super(InsufficientVTLevel, self).__init__(reason)
+    super().__init__(reason)
 
-class Point(object):
+class Point():
   def __init__(self, x, y):
     self._x = x
     self._y = y
@@ -68,7 +68,7 @@ class Point(object):
     return hash((self.__dict__))
 
 
-class Size(object):
+class Size():
   def __init__(self, width, height):
     self._width = width
     self._height = height
@@ -94,7 +94,7 @@ class Size(object):
     return hash((self.__dict__))
 
 
-class Rect(object):
+class Rect():
   def __init__(self, left, top, right, bottom):
     self._left = left
     self._top = top

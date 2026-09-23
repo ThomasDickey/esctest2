@@ -10,7 +10,7 @@ from escutil import optionRequired
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class NELTests(object):
+class NELTests():
 
   @classmethod
   def test_NEL_Basic(cls):

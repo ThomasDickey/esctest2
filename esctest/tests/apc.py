@@ -4,7 +4,7 @@ import escio
 from escutil import AssertScreenCharsInRectEqual, optionRequired, vtLevel
 from esctypes import Rect
 
-class APCTests(object):
+class APCTests():
 
   @classmethod
   @vtLevel(4)

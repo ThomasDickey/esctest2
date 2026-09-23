@@ -8,7 +8,7 @@ from escutil import GetScreenSize
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class VTTests(object):
+class VTTests():
   """LNM is tested in the SM tests, and not duplicated here. These tests are
   the same as those for IND."""
 

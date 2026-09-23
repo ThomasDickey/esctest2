@@ -4,7 +4,7 @@ import escio
 from esctypes import Point, Rect
 from escutil import AssertScreenCharsInRectEqual, knownBug, vtLevel
 
-class EDTests(object):
+class EDTests():
 
   @classmethod
   def prepare(cls):

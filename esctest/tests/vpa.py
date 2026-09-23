@@ -2,7 +2,7 @@ import esccmd
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, vtLevel
 from esctypes import Point
 
-class VPATests(object):
+class VPATests():
 
   @classmethod
   def test_VPA_DefaultParams(cls):

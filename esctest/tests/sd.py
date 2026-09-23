@@ -4,7 +4,7 @@ import escio
 from esctypes import Point, Rect
 from escutil import AssertScreenCharsInRectEqual, GetScreenSize, vtLevel
 
-class SDTests(object):
+class SDTests():
   """Test SD (scroll down), referred to as PAN UP in DEC STD 070.
 
   The DEC programmer reference manuals do not mention this, but ECMA-48

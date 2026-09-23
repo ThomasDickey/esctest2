@@ -8,7 +8,7 @@ from escutil import AssertScreenCharsInRectEqual
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class ICHTests(object):
+class ICHTests():
 
   @classmethod
   @vtLevel(4)

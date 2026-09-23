@@ -3,7 +3,7 @@ import escio
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, knownBug
 from esctypes import Point
 
-class XtermSaveTests(object):
+class XtermSaveTests():
 
   @classmethod
   @knownBug(terminal="iTerm2", reason="Not implemented")

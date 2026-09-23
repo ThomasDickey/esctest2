@@ -5,7 +5,7 @@ import escio
 from escutil import AssertScreenCharsInRectEqual, knownBug, optionRequired, vtLevel
 from esctypes import Rect
 
-class PMTests(object):
+class PMTests():
 
   @classmethod
   @vtLevel(4)

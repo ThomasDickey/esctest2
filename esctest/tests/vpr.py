@@ -8,7 +8,7 @@ from escutil import GetScreenSize
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class VPRTests(object):
+class VPRTests():
 
   @classmethod
   def test_VPR_DefaultParams(cls):

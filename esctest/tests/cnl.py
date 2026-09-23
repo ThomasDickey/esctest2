@@ -2,7 +2,7 @@ import esccmd
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, vtLevel
 from esctypes import Point
 
-class CNLTests(object):
+class CNLTests():
 
   @classmethod
   def test_CNL_DefaultParam(cls):

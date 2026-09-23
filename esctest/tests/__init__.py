@@ -146,6 +146,9 @@ from tests.s8c1t import S8C1TTests
 from tests.scorc import SCORCTests
 from tests.sd import SDTests
 from tests.sgr import SGRTests
+from tests.sgr_nocolor import NonColorSGRTests
+from tests.sgr_indexed import IndexedColorSGRTests
+from tests.sgr_direct import DirectColorSGRTests
 from tests.sm import SMTests
 from tests.sm_title import SMTitleTests
 from tests.sos import SOSTests
@@ -200,6 +203,7 @@ tests = [
     DECSTBMTests,
     DECSTRTests,
     DLTests,
+    DirectColorSGRTests,
     ECHTests,
     EDTests,
     ELTests,
@@ -211,9 +215,11 @@ tests = [
     ICHTests,
     ILTests,
     INDTests,
+    IndexedColorSGRTests,
     LFTests,
     ManipulateSelectionDataTests,
     NELTests,
+    NonColorSGRTests,
     PMTests,
     REPTests,
     RISTests,

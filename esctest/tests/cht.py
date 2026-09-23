@@ -2,7 +2,7 @@ import esccmd
 from esctypes import Point
 from escutil import AssertEQ, GetCursorPosition, vtLevel
 
-class CHTTests(object):
+class CHTTests():
 
   @classmethod
   def test_CHT_OneTabStopByDefault(cls):

@@ -3,7 +3,7 @@ import esccmd
 import escio
 from escutil import AssertEQ, knownBug, optionRequired, vtLevel
 
-class DECRQMTests(object):
+class DECRQMTests():
   """DECANM is not tested because there doesn't seem to be any way to
   exit VT52 mode and subsequent tests are broken."""
 

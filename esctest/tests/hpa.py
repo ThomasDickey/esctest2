@@ -2,7 +2,7 @@ import esccmd
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, knownBug, vtLevel
 from esctypes import Point
 
-class HPATests(object):
+class HPATests():
 
   @classmethod
   @knownBug(terminal="iTerm2", reason="Not implemented")

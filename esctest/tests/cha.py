@@ -7,7 +7,7 @@ from escutil import GetScreenSize
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class CHATests(object):
+class CHATests():
 
   @classmethod
   def test_CHA_DefaultParam(cls):

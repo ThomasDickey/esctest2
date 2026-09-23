@@ -136,21 +136,21 @@ def WriteDCS(introducer, params):
 def StringifyCSIsubParam(param):
   if param is None:
     return ""
-  elif type(param) is list:
+  if type(param) is list:
     return ":".join(map(StringifyCSIsubParam, param))
   return str(param)
 
 def StringifyCSIParam(param):
   if param is None:
     return ""
-  elif type(param) is list:
+  if type(param) is list:
     return ";".join(map(StringifyCSIsubParam, param))
   return str(param)
 
 def DestringifyCSIParam(param):
   if len(param) == 0:
     return None
-  elif ':' in param:
+  if ':' in param:
     subparams = param.split(":")
     return list(map(DestringifyCSIParam, subparams))
   return int(param)

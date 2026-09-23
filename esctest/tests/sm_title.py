@@ -4,7 +4,7 @@ from esccmd import SET_HEX, QUERY_HEX, SET_UTF8, QUERY_UTF8
 from escutil import AssertEQ, GetIconTitle, GetWindowTitle, knownBug, optionRequired
 
 
-class SMTitleTests(object):
+class SMTitleTests():
 
   @classmethod
   @optionRequired(terminal="xterm", option=escargs.XTERM_WINOPS_ENABLED,

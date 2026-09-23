@@ -5,7 +5,7 @@ import escio
 from escutil import AssertEQ, knownBug, optionRequired
 import escoding
 
-class ManipulateSelectionDataTests(object):
+class ManipulateSelectionDataTests():
   """No tests for buffers besides default; they're so x-specific that they're
   not worth testing for my purposes."""
 

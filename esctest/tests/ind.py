@@ -10,7 +10,7 @@ from escutil import optionRequired
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class INDTests(object):
+class INDTests():
 
   @classmethod
   def test_IND_Basic(cls):

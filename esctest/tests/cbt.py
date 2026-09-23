@@ -2,7 +2,7 @@ import esccmd
 from esctypes import Point
 from escutil import AssertEQ, GetCursorPosition, vtLevel
 
-class CBTTests(object):
+class CBTTests():
   @classmethod
   def test_CBT_OneTabStopByDefault(cls):
     esccmd.CUP(Point(17, 1))

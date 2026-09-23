@@ -5,7 +5,7 @@ import escio
 from escutil import AssertEQ, GetCursorPosition, optionRequired
 from esctypes import Point
 
-class HTSTests(object):
+class HTSTests():
 
   @classmethod
   def test_HTS_Basic(cls):

@@ -2,7 +2,7 @@ import esccmd
 import escio
 from escutil import AssertEQ, knownBug
 
-class ChangeColorTests(object):
+class ChangeColorTests():
   """The color numbers correspond to the ANSI colors 0-7, their bright versions
   8-15, and if supported, the remainder of the 88-color or 256-color table."""
 

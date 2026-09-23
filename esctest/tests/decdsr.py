@@ -3,7 +3,7 @@ import escio
 from escutil import AssertEQ, AssertTrue, knownBug, vtLevel, ReadDeviceControl
 from esctypes import Point
 
-class DECDSRTests(object):
+class DECDSRTests():
 
   @classmethod
   def getVTLevel(cls):

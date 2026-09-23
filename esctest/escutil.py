@@ -233,8 +233,8 @@ def GetIndexedColors():
 #
 # xterm adds a few:
 # XTGETTCAP - request termcap/terminfo string
-# XTGETXRES - request resource values 
-# XTVERSION - report xterm name and version 
+# XTGETXRES - request resource values
+# XTVERSION - report xterm name and version
 #
 # These reports are similar, with a prefix, payload and string terminator.
 # There are two shared formats, and two distinct formats.  But in each case,
@@ -243,7 +243,7 @@ def GetIndexedColors():
 #
 # DECPSR -
 # DECCIR:     DCS 1 $ u Pt ST
-# DECTABSR:   DCS 2 $ u Pt ST 
+# DECTABSR:   DCS 2 $ u Pt ST
 #
 # DECTSR -
 # DECRQTSR:   DCS 1 $ s Pt ST

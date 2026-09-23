@@ -9,7 +9,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class DECICTests(object):
+class DECICTests():
 
   @classmethod
   @vtLevel(4)

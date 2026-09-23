@@ -4,7 +4,7 @@ import escio
 from escutil import AssertEQ, AssertScreenCharsInRectEqual, GetCursorPosition, vtLevel
 from esctypes import Point, Rect
 
-class CRTests(object):
+class CRTests():
 
   @classmethod
   def test_CR_Basic(cls):

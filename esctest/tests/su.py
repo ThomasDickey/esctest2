@@ -4,7 +4,7 @@ import escio
 from esctypes import Point, Rect
 from escutil import AssertScreenCharsInRectEqual, GetScreenSize, vtLevel
 
-class SUTests(object):
+class SUTests():
 
   @classmethod
   def prepare(cls):

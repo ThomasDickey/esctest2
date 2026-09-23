@@ -13,7 +13,7 @@ from esctypes import Point, Rect
 
 # Most C1 codes have their own tests for 8-bit controls and are not duplicated here.
 
-class S8C1TTests(object):
+class S8C1TTests():
 
   @classmethod
   @vtLevel(2)

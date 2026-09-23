@@ -2,7 +2,7 @@ import esccmd
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, vtLevel
 from esctypes import Point
 
-class CPLTests(object):
+class CPLTests():
 
   @classmethod
   def test_CPL_DefaultParam(cls):

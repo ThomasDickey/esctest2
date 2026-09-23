@@ -4,7 +4,7 @@ import escio
 from esctypes import Point, Rect
 from escutil import AssertScreenCharsInRectEqual, knownBug, vtLevel
 
-class ECHTests(object):
+class ECHTests():
 
   @classmethod
   @vtLevel(4)

@@ -8,7 +8,7 @@ from escutil import AssertScreenCharsInRectEqual
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class DECSTBMTests(object):
+class DECSTBMTests():
   """DECSTBM is tested pretty well in various other tests; this is meant to
   cover the basics."""
 

@@ -7,7 +7,7 @@ from escutil import GetScreenSize
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class CUPTests(object):
+class CUPTests():
 
   @classmethod
   def test_CUP_DefaultParams(cls):

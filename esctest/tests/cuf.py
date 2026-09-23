@@ -2,7 +2,7 @@ import esccmd
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, vtLevel
 from esctypes import Point
 
-class CUFTests(object):
+class CUFTests():
 
   @classmethod
   def test_CUF_DefaultParam(cls):

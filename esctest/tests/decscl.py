@@ -15,7 +15,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import InternalError, Point, Rect
 
-class DECSCLTests(object):
+class DECSCLTests():
   """VT Level 1 doesn't have any distinguishing features that are testable that
   aren't also in level 2."""
 

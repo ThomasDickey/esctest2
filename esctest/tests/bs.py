@@ -18,7 +18,7 @@ from escutil import vtLevel
 
 from esctypes import Point, Rect
 
-class BSTests(object):
+class BSTests():
 
   @classmethod
   def test_BS_Basic(cls):

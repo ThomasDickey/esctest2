@@ -7,7 +7,7 @@ from escutil import GetScreenSize
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class HVPTests(object):
+class HVPTests():
 
   @classmethod
   def test_HVP_DefaultParams(cls):

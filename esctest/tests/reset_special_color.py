@@ -2,7 +2,7 @@ import esccmd
 import escio
 from escutil import AssertEQ, knownBug, ReadSpecialColor
 
-class ResetSpecialColorTests(object):
+class ResetSpecialColorTests():
 
   @classmethod
   @knownBug(terminal="iTerm2", reason="Query not implemented.")

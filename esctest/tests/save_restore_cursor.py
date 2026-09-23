@@ -33,7 +33,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import Point
 
-class SaveRestoreCursorTests(object):
+class SaveRestoreCursorTests():
   """Base class for ANSI SC/RC, DECRC/DECSC, and DECSET/DECRESET TITE
   INHIBIT. Subclasses should implement saveCursor() and restoreCursor()."""
 

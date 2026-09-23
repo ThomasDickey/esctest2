@@ -15,7 +15,7 @@ from escutil import vtLevel
 
 from esctypes import Point
 
-class CUBTests(object):
+class CUBTests():
 
   @classmethod
   def test_CUB_DefaultParam(cls):

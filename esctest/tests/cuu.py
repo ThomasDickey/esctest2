@@ -2,7 +2,7 @@ import esccmd
 from escutil import AssertEQ, GetCursorPosition
 from esctypes import Point
 
-class CUUTests(object):
+class CUUTests():
 
   @classmethod
   def test_CUU_DefaultParam(cls):

@@ -2,7 +2,7 @@ import esccmd
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize
 from esctypes import Point
 
-class CUDTests(object):
+class CUDTests():
 
   @classmethod
   def test_CUD_DefaultParam(cls):

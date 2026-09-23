@@ -4,7 +4,7 @@ import escio
 from esctypes import Point, Rect
 from escutil import AssertScreenCharsInRectEqual, GetScreenSize, vtLevel
 
-class ILTests(object):
+class ILTests():
 
   @classmethod
   def prepare_wide(cls):

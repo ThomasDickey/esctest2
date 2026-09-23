@@ -11,7 +11,7 @@ from esctypes import Point, Rect
 
 # AM, SRM, and LNM should also be supported but are not currently testable
 # because they require user interaction.
-class SMTests(object):
+class SMTests():
 
   @classmethod
   @vtLevel(4)

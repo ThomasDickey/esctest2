@@ -14,7 +14,7 @@ from escutil import vtLevel
 
 from esctypes import Point, Rect
 
-class RISTests(object):
+class RISTests():
 
   @classmethod
   @vtLevel(4)

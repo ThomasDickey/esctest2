@@ -25,7 +25,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class DECDCTests(object):
+class DECDCTests():
 
   @classmethod
   @vtLevel(4)

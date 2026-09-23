@@ -2,7 +2,7 @@ import esccmd
 import escio
 from escutil import AssertEQ, knownBug
 
-class ChangeDynamicColorTests(object):
+class ChangeDynamicColorTests():
 
   @classmethod
   @knownBug(terminal="iTerm2", reason="Color reporting not implemented.", shouldTry=False)

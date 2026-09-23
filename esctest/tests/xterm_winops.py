@@ -17,7 +17,7 @@ from esctypes import Point, Size
 # 7 - Refresh
 # 9;0 - Restore maximized window
 
-class XtermWinopsTests(object):
+class XtermWinopsTests():
 
   @classmethod
   def DelayAfterIcon(cls):

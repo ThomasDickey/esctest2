@@ -2,7 +2,7 @@ import escargs
 import esccmd
 from escutil import knownBug, vtLevel, ReadSelectionOrSetting
 
-class DECRQSSTests(object):
+class DECRQSSTests():
 
   @classmethod
   @vtLevel(4)

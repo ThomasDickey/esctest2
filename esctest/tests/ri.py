@@ -10,7 +10,7 @@ from escutil import optionRequired
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class RITests(object):
+class RITests():
 
   @classmethod
   def test_RI_Basic(cls):

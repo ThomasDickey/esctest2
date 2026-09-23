@@ -4,7 +4,7 @@ from esclog import LogInfo
 from escutil import AssertEQ, AssertTrue, knownBug
 from escutil import ReadSpecialColor, ReadSpecialColorAlt
 
-class ChangeSpecialColorTests(object):
+class ChangeSpecialColorTests():
   """Color reporting is documented for special colors in two ways: using mode
   4 or mode 5.  For mode 4, the color number is indexed past the maximum number
   of "ANSI" colors (which must be known for testing).  Mode 5 does not require

@@ -10,7 +10,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import Point
 
-class FillRectangleTests(object):
+class FillRectangleTests():
 
   @classmethod
   def data(cls):

@@ -10,7 +10,7 @@ from escutil import knownBug
 from escutil import vtLevel
 from esctypes import Point, Rect
 
-class DECSTRTests(object):
+class DECSTRTests():
   """The following settings are reset:
 
   DECTCEM                   Cursor enabled.

@@ -9,7 +9,7 @@ from escutil import Rect
 from escutil import knownBug
 from escutil import vtLevel
 
-class DECBITests(object):
+class DECBITests():
   """Move cursor back or scroll data within margins right."""
 
   @classmethod

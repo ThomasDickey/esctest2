@@ -5,7 +5,7 @@ import escio
 from escutil import AssertScreenCharsInRectEqual, knownBug, optionRequired, vtLevel
 from esctypes import Rect
 
-class SOSTests(object):
+class SOSTests():
 
   @classmethod
   @vtLevel(4)

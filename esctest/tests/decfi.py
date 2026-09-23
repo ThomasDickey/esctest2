@@ -31,7 +31,7 @@ from escutil import Rect
 from escutil import knownBug
 from escutil import vtLevel
 
-class DECFITests(object):
+class DECFITests():
   """Move cursor forward or scroll data within margins right."""
 
   @classmethod
