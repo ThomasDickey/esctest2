@@ -117,7 +117,11 @@ from tests.decsed import DECSEDTests
 from tests.decsel import DECSELTests
 from tests.decsera import DECSERATests
 from tests.decset import DECSETTests
-from tests.decset_tite_inhibit import DECSETTiteInhibitTests
+from tests.decset_decawm import DECSET_DECAWM_Tests
+from tests.decset_decom import DECSET_DECOM_Tests
+from tests.decset_declrmm import DECSET_DECLRMM_Tests
+from tests.decset_revwrap import DECSET_RevWrap_Tests
+from tests.decset_tite_inhibit import DECSET_TiteInhibit_Tests
 from tests.decstbm import DECSTBMTests
 from tests.decstr import DECSTRTests
 from tests.dl import DLTests
@@ -199,7 +203,11 @@ tests = [
     DECSELTests,
     DECSERATests,
     DECSETTests,
-    DECSETTiteInhibitTests,
+    DECSET_DECAWM_Tests,
+    DECSET_DECLRMM_Tests,
+    DECSET_DECOM_Tests,
+    DECSET_RevWrap_Tests,
+    DECSET_TiteInhibit_Tests,
     DECSTBMTests,
     DECSTRTests,
     DLTests,

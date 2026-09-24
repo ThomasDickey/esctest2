@@ -1,11 +1,13 @@
-"""module documentation"""
+"""Tests for non-color SGR's"""
+
 import esccmd
 from escutil import knownBug, vtLevel
 
 from tests.sgr import SGRTests
 
 class NonColorSGRTests(SGRTests):
-  """class documentation"""
+  """These are related tests for SGR's without color."""
+
   def __init__(self):
     SGRTests.__init__(self)
 

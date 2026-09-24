@@ -1,4 +1,6 @@
-from esc import TAB, empty, CR, LF, BS
+"""These are related tests for DECSET/DECRST."""
+
+from esc import TAB, empty, CR, LF
 from esctypes import Point, Rect
 from escutil import AssertEQ
 from escutil import AssertScreenCharsInRectEqual
@@ -58,6 +60,7 @@ import escio
 
 # TODO: test DECANM. It sets the font to USASCII and sets VT100 mode
 class DECSETTests():
+  """Miscellaneous DECSET tests."""
 
   @classmethod
   @vtLevel(4)
@@ -108,128 +111,6 @@ class DECSETTests():
     AssertScreenCharsInRectEqual(Rect(5, 5, 5, 5), [empty()])
 
   @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECOM(cls):
-    """Set origin mode. Cursor positioning is relative to the scroll region's
-    top left."""
-    # Origin mode allows cursor addressing relative to a user-defined origin.
-    # This mode resets when the terminal is powered up or reset. It does not
-    # affect the erase in display (ED) function.
-    esccmd.DECSTBM(5, 7)
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 7)
-    esccmd.DECSET(esccmd.DECOM)
-    esccmd.CUP(Point(1, 1))
-    escio.Write("X")
-
-    esccmd.DECRESET(esccmd.DECLRMM)
-    esccmd.DECSTBM()
-
-    # Still in origin mode but origin at 1,1. DECRQCRA respects origin
-    # mode, so this is an extra wrinkle in this test.
-    AssertScreenCharsInRectEqual(Rect(5, 5, 5, 5), ["X"])
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECOM_SoftReset(cls):
-    """Soft reset turns off DECOM."""
-    esccmd.DECSTBM(5, 7)
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 7)
-    esccmd.DECSET(esccmd.DECOM)
-    esccmd.DECSTR()
-    esccmd.CHA(1)
-    esccmd.VPA(1)
-    escio.Write("X")
-
-    AssertScreenCharsInRectEqual(Rect(1, 1, 1, 1), ["X"])
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECOM_DECRQCRA(cls):
-    """DECRQCRA should be relative to the origin in origin mode. DECRQCRA
-    doesn't have its own test so this is tested here instead."""
-    esccmd.CUP(Point(5, 5))
-    escio.Write("X")
-
-    esccmd.DECSTBM(5, 7)
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 7)
-    esccmd.DECSET(esccmd.DECOM)
-
-    AssertScreenCharsInRectEqual(Rect(1, 1, 1, 1), ["X"])
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECAWM(cls):
-    """Auto-wrap mode."""
-    size = GetScreenSize()
-    esccmd.CUP(Point(size.width() - 1, 1))
-    esccmd.DECSET(esccmd.DECAWM)
-    escio.Write("abc")
-
-    AssertScreenCharsInRectEqual(Rect(1, 2, 1, 2), ["c"])
-
-    esccmd.CUP(Point(size.width() - 1, 1))
-    esccmd.DECRESET(esccmd.DECAWM)
-    escio.Write("ABC")
-
-    AssertScreenCharsInRectEqual(Rect(size.width() - 1, 1, size.width(), 1), ["AC"])
-    AssertScreenCharsInRectEqual(Rect(1, 2, 1, 2), ["c"])
-
-  @classmethod
-  def test_DECSET_DECAWM_CursorAtRightMargin(cls):
-    """If you start at column 1 and write N+1 characters (where N is the width of
-    the window) the cursor's position should go: 1, 2, ..., N, N, 2."""
-    esccmd.DECSET(esccmd.DECAWM)
-    size = GetScreenSize()
-
-    # 1, 2, ... N - 2
-    AssertEQ(GetCursorPosition().x(), 1)
-    for _ in range(size.width() - 2):
-      escio.Write("x")
-    AssertEQ(GetCursorPosition().x(), size.width() - 1)
-
-    # Write the N-1th character, cursor enters the right margin.
-    escio.Write("x")
-    AssertEQ(GetCursorPosition().x(), size.width())
-
-    # Nth: cursor still at right margin!
-    escio.Write("x")
-    AssertEQ(GetCursorPosition().x(), size.width())
-
-    # N+1th: cursor wraps around to second position.
-    escio.Write("x")
-    AssertEQ(GetCursorPosition().x(), 2)
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECAWM_OnRespectsLeftRightMargin(cls):
-    """Auto-wrap mode on respects left-right margins."""
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 9)
-    esccmd.DECSTBM(5, 9)
-    esccmd.CUP(Point(8, 9))
-    esccmd.DECSET(esccmd.DECAWM)
-    escio.Write("abcdef")
-
-    AssertScreenCharsInRectEqual(Rect(5, 8, 9, 9), [empty() * 3 + "ab", "cdef" + empty()])
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECAWM_OffRespectsLeftRightMargin(cls):
-    """Auto-wrap mode off respects left-right margins."""
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 9)
-    esccmd.DECSTBM(5, 9)
-    esccmd.CUP(Point(8, 9))
-    esccmd.DECRESET(esccmd.DECAWM)
-    escio.Write("abcdef")
-
-    AssertEQ(GetCursorPosition().x(), 9)
-    AssertScreenCharsInRectEqual(Rect(5, 8, 9, 9), [empty() * 5, empty() * 3 + "af"])
-
-  @classmethod
   def test_DECSET_Allow80To132(cls):
     """DECCOLM only has an effect if Allow80To132 is on."""
     # There are four tests:
@@ -276,43 +157,12 @@ class DECSETTests():
 
   @classmethod
   def fillLineAndWriteTab(cls):
+    """Utility function for filling line before writing a tab."""
     escio.Write(CR + LF)
     size = GetScreenSize()
     for _ in range(size.width()):
       escio.Write("x")
     escio.Write(TAB)
-
-  @classmethod
-  def test_DECSET_DECAWM_TabDoesNotWrapAround(cls):
-    """In auto-wrap mode, tabs to not wrap to the next line."""
-    esccmd.DECSET(esccmd.DECAWM)
-    size = GetScreenSize()
-    for _ in range(size.width() // 8 + 2):
-      escio.Write(TAB)
-    AssertEQ(GetCursorPosition().x(), size.width())
-    AssertEQ(GetCursorPosition().y(), 1)
-    escio.Write("X")
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECAWM_NoLineWrapOnTabWithLeftRightMargin(cls):
-    esccmd.DECSET(esccmd.DECAWM)
-    esccmd.XTERM_WINOPS(esccmd.WINOP_RESIZE_CHARS,
-                        24,
-                        80)
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(10, 20)
-
-    # Move to origin and tab thrice. Should stop at right margin.
-    AssertEQ(GetCursorPosition(), Point(1, 1))
-    escio.Write(TAB)
-    AssertEQ(GetCursorPosition(), Point(9, 1))
-    escio.Write(TAB)
-    AssertEQ(GetCursorPosition(), Point(17, 1))
-    escio.Write(TAB)
-    AssertEQ(GetCursorPosition(), Point(20, 1))
-    escio.Write(TAB)
-    AssertEQ(GetCursorPosition(), Point(20, 1))
 
   @vtLevel(4)
   def test_DECSET_MoreFix(self):
@@ -334,63 +184,6 @@ class DECSETTests():
     AssertEQ(GetCursorPosition().x(), GetScreenSize().width())
     escio.Write("2")
     AssertScreenCharsInRectEqual(Rect(1, 5, 1, 5), ["2"])
-
-  @classmethod
-  def test_DECSET_ReverseWraparound_BS(cls):
-    """xterm supports DECSET 45 to toggle 'reverse wraparound'. Both DECAWM and
-    45 must be set."""
-    # iTerm2 turns reverse wraparound on by default, while xterm does not.
-    esccmd.DECSET(esccmd.ReverseWraparound())
-    esccmd.DECSET(esccmd.DECAWM)
-    esccmd.CUP(Point(1, 2))
-    escio.Write(BS)
-    AssertEQ(GetCursorPosition().x(), GetScreenSize().width())
-
-  @classmethod
-  def test_DECSET_ReverseWraparoundLastCol_BS(cls):
-    """If the cursor is in the last column and a character was just output and
-    reverse-wraparound is on then backspace by 1 has no effect."""
-    esccmd.DECSET(esccmd.ReverseWraparound())
-    esccmd.DECSET(esccmd.DECAWM)
-    size = GetScreenSize()
-    esccmd.CUP(Point(size.width() - 1, 1))
-    escio.Write("a")
-    AssertEQ(GetCursorPosition().x(), size.width())
-    escio.Write("b")
-    AssertEQ(GetCursorPosition().x(), size.width())
-    escio.Write(BS)
-    AssertEQ(GetCursorPosition().x(), size.width())
-
-  @classmethod
-  def test_DECSET_ReverseWraparound_Multi(cls):
-    size = GetScreenSize()
-    esccmd.CUP(Point(size.width() - 1, 1))
-    escio.Write("abcd")
-    esccmd.DECSET(esccmd.ReverseWraparound())
-    esccmd.DECSET(esccmd.DECAWM)
-    esccmd.CUB(4)
-    AssertEQ(GetCursorPosition().x(), size.width() - 1)
-
-  @classmethod
-  def test_DECSET_ResetReverseWraparoundDisablesIt(cls):
-    """DECRESET of reverse wraparound prevents it from happening."""
-    # Note that iTerm disregards the value of ReverseWraparound when there's a
-    # soft EOL on the preceding line and always wraps.
-    esccmd.DECRESET(esccmd.ReverseWraparound())
-    esccmd.DECSET(esccmd.DECAWM)
-    esccmd.CUP(Point(1, 2))
-    escio.Write(BS)
-    AssertEQ(GetCursorPosition().x(), 1)
-
-  @classmethod
-  def test_DECSET_ReverseWraparound_RequiresDECAWM(cls):
-    """Reverse wraparound only works if DECAWM is set."""
-    # iTerm2 turns reverse wraparound on by default, while xterm does not.
-    esccmd.CUP(Point(1, 2))
-    esccmd.DECSET(esccmd.ReverseWraparound())
-    esccmd.DECRESET(esccmd.DECAWM)
-    escio.Write(BS)
-    AssertEQ(GetCursorPosition().x(), 1)
 
   @classmethod
   @vtLevel(4)
@@ -470,49 +263,6 @@ class DECSETTests():
     """DECSET 1049 is like 1047 but it also saves the cursor position before
     entering alt and restores it after returning to main."""
     self.doAltBuftest(esccmd.OPT_ALTBUF_CURSOR, True, True, True)
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECLRMM(cls):
-    """Left-right margin. This is tested extensively in many other places as well."""
-    # Turn on margins and write.
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(2, 4)
-    escio.Write("abcdefgh")
-    esccmd.DECRESET(esccmd.DECLRMM)
-
-    AssertScreenCharsInRectEqual(Rect(1, 1, 4, 3),
-                                 ["abcd",
-                                  empty() + "efg",
-                                  empty() + "h" + empty() * 2])
-
-    # Turn off margins.
-    esccmd.CUP(Point(1, 1))
-    escio.Write("ABCDEFGH")
-    AssertScreenCharsInRectEqual(Rect(1, 1, 8, 1), ["ABCDEFGH"])
-
-  @classmethod
-  @vtLevel(4)
-  def test_DECSET_DECLRMM_MarginsResetByDECSTR(cls):
-    esccmd.DECSLRM(2, 4)
-    esccmd.DECSTR()
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.CUP(Point(3, 3))
-    escio.Write("abc")
-    AssertEQ(GetCursorPosition().x(), 6)
-
-  @classmethod
-  @vtLevel(4)
-  @knownBug(terminal="iTerm2", reason="Not implemented")
-  @knownBug(terminal="iTerm2beta", reason="Erase fills rather than clears.")
-  def test_DECSET_DECLRMM_ModeResetByDECSTR(cls):
-    """ DEC STD 070 says DECSTR resets left/right mode."""
-    esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSTR()
-    esccmd.DECSLRM(2, 4)
-    esccmd.CUP(Point(3, 3))
-    escio.Write("abc")
-    AssertEQ(GetCursorPosition().x(), 6)
 
   @classmethod
   @vtLevel(5)
