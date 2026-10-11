@@ -8,9 +8,6 @@ from tests.sgr import SGRTests
 class NonColorSGRTests(SGRTests):
   """These are related tests for SGR's without color."""
 
-  def __init__(self):
-    SGRTests.__init__(self)
-
   @vtLevel(1)
   def test_SGR_Bold(self):
     """Tests bold."""

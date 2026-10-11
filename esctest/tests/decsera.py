@@ -1,13 +1,12 @@
-import tests.decrectops
 import esc
 import esccmd
 import escio
 from escutil import AssertScreenCharsInRectEqual, Point, Rect, knownBug, vtLevel
-from tests.decrectops import FillRectangleTests
+from tests.rectangle_fill import RectangleFillTests
 
-class DECSERATests(FillRectangleTests):
+class DECSERATests(RectangleFillTests):
   def __init__(self):
-    tests.decrectops.FillRectangleTests.__init__(self)
+    super().__init__()
     self._always_return_blank = False
 
   def prepare(self):
@@ -20,7 +19,7 @@ class DECSERATests(FillRectangleTests):
       i = 1 - i
     esccmd.DECSCA(0)
 
-  def fill(self, top=None, left=None, bottom=None, right=None):
+  def fill(self, top=None, left=None, bottom=None, right=None, character=None):
     esccmd.DECSERA(top, left, bottom, right)
 
   def characters(self, point, count):

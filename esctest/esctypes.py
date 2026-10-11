@@ -17,6 +17,14 @@ class GraphicRenditionException(Exception):
         str(point), str(actual), str(wanted), str(unwanted))
     super().__init__(message)
 
+class SGRInRectException(Exception):
+  def __init__(self, points, actual, expected):
+    message = "SGR matches failed at the following locations:\n%s\nActual:\n%s\n\nExpected:\n%s" % (
+        "\n".join(list(map(str, points))),
+        "\n".join(actual),
+        "\n".join(expected))
+    super().__init__(message)
+
 class TestFailure(Exception):
   def __init__(self, actual, expected, details=None):
     message = "Test failed: expected '%s' but got '%s'" % (str(expected), str(actual))
@@ -93,9 +101,8 @@ class Size():
   def __hash__(self):
     return hash((self.__dict__))
 
-
 class Rect():
-  def __init__(self, left, top, right, bottom):
+  def __init__(self, left = 0, top = 0, right = 0, bottom = 0):
     self._left = left
     self._top = top
     self._right = right
@@ -134,3 +141,86 @@ class Rect():
         yield Point(x, y)
         x += 1
       y += 1
+
+  def empty(self):
+    return self.left() > self.right() or self.top() > self.bottom()
+
+  def contains(self, other):
+
+    if isinstance(other, self.__class__):
+      return other.empty() or self.left() <= other.left() and self.right() >= other.right() and self.top() <= other.top() and self.bottom() >= other.bottom()
+    if isinstance(other, Point):
+      return other.x() >= self.left() and other.x() <= self.right() and other.y() >= self.top() and other.y() <= self.bottom()
+    return False
+
+class CellStream():
+  """A stream of cells for DEC rectangle operations in DECSACE 1 mode."""
+
+  def __init__(self, bounds, left=0, top=0, right=-1, bottom=-1):
+    self._bounds = bounds
+    self._left = left
+    self._top = top
+    self._right = right
+    self._bottom = bottom
+
+  def __str__(self):
+    return "CellStream(bounds=%s left=%d, top=%d, right=%d, bottom=%d)" % (
+        str(self._bounds), self._left, self._top, self._right, self._bottom)
+
+  def bounds(self):
+    return self._bounds
+
+  def left(self):
+    return self._left
+
+  def top(self):
+    return self._top
+
+  def right(self):
+    return self._right
+
+  def bottom(self):
+    return self._bottom
+
+  def width(self):
+    return self._bounds.width() if self._top != self._bottom else self._right - self._left + 1
+
+  def height(self):
+    return self._bottom - self._top + 1
+
+  def params(self):
+    return [self._top, self._left, self._bottom, self._right]
+
+  def points(self):
+    for p in self._bounds.points():
+      if self.contains(p):
+        yield p
+
+  def empty(self):
+    """Check if the rectangle is empty."""
+    return self._bounds.empty() or self.left() > self.right() or self.top() > self.bottom()
+
+  def contains(self, other):
+    """Check if the parameter 'other' is within the rectangle bounds."""
+    result = False
+
+    if isinstance(other, Point):
+      if not self._bounds.contains(other):
+        result = False
+      elif other.y() < self._top or other.y() > self._bottom:
+        result = False
+      elif other.y() == self._top and other.x() < self._left:
+        result = False
+      elif other.y() == self._bottom and other.x() > self._right:
+        result = False
+      else:
+        result = True
+
+    elif isinstance(other, ( Rect, (other, self.__class__) ) ):
+      result = True
+      for p in other.points():
+        if not self.contains(p):
+          result = False
+          break
+
+    return result

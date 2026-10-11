@@ -5,8 +5,6 @@ import esccmd
 
 class DECSET_TiteInhibit_Tests(SaveRestoreCursorTests):
   """Check if cursor position is maintained in alternate screen switching."""
-  def __init__(self):
-    SaveRestoreCursorTests.__init__(self)
 
   @classmethod
   def saveCursor(cls):

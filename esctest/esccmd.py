@@ -6,6 +6,7 @@ from escutil import GetIndexedColors
 import escargs
 import escio
 import escoding
+import esctypes
 
 # DECSET/DECRESET (mixture of DEC and XTerm modes)
 DECCKM                              = 1
@@ -151,14 +152,47 @@ SGR_RESET_BLINK                     = 25
 SGR_RESET_INVERSE                   = 27
 SGR_RESET_CONCEALED                 = 28
 SGR_RESET_CROSSED_OUT               = 29
+SGR_FG_ANSI                         = 30
 SGR_FG_EXTEND                       = 38
 SGR_FG_DEFAULT                      = 39
+SGR_BG_ANSI                         = 40
 SGR_BG_EXTEND                       = 48
 SGR_BG_DEFAULT                      = 49
+SGR_FG_AIXTERM                      = 90
+SGR_BG_AIXTERM                      = 100
 
 # parameters for SGR_FG_EXTEND and SGR_BG_EXTEND
 SGR_EXTEND_DIRECT                   = 2
 SGR_EXTEND_INDEXED                  = 5
+
+SGR_PAIRS = [
+  (-1,                           SGR_RESET),
+  (SGR_BOLD,                     SGR_RESET_BOLD),
+  (SGR_ITALICS,                  SGR_RESET_ITALICS),
+  (SGR_UNDERLINE,                SGR_RESET_UNDERLINE),
+  (SGR_BLINK,                    SGR_RESET_BLINK),
+  (SGR_INVERSE,                  SGR_RESET_INVERSE),
+  (SGR_CONCEALED,                SGR_RESET_CONCEALED),
+  (SGR_CROSSED_OUT,              SGR_RESET_CROSSED_OUT),
+  (SGR_UNDERLINE_DOUBLE,         SGR_RESET_UNDERLINE),
+  (SGR_FG_EXTEND,                SGR_FG_DEFAULT),
+  (SGR_BG_EXTEND,                SGR_BG_DEFAULT),
+]
+
+# DECSACE
+
+DECSACE_DEFAULT = 0 # same as STREAM
+DECSACE_STREAM = 1
+DECSACE_RECTANGLE = 2
+
+def Init():
+  for c in range(0, 7):
+    SGR_PAIRS.append((SGR_FG_ANSI + c, SGR_FG_DEFAULT))
+    SGR_PAIRS.append((SGR_BG_ANSI + c, SGR_BG_DEFAULT))
+    SGR_PAIRS.append((SGR_FG_AIXTERM + c, SGR_FG_DEFAULT))
+    SGR_PAIRS.append((SGR_BG_AIXTERM + c, SGR_BG_DEFAULT))
+
+# Control sequences
 
 def SCORC():
   """Restore cursor."""
@@ -174,11 +208,7 @@ def APC():
 
 def CBT(Pn=None):
   """Move cursor back by Pn tab stops or to left margin. Default is 1."""
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="Z")
+  escio.WriteCSI(params=[Pn], final="Z")
 
 def ChangeColor(*args):
   params = [4]
@@ -248,59 +278,31 @@ def ChangeWindowAndIconTitle(title, bel=False, suppressSideChannel=False):
                  requestsReport=suppressSideChannel)
 def CHA(Pn=None):
   """Move cursor to Pn column, or first column by default."""
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="G")
+  escio.WriteCSI(params=[Pn], final="G")
 
 def CHT(Ps=None):
   """Move cursor forward by Ps tab stops (default is 1)."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="I")
+  escio.WriteCSI(params=[Ps], final="I")
 
 def CNL(Ps=None):
   """Cursor down Ps times and to the left margin."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="E")
+  escio.WriteCSI(params=[Ps], final="E")
 
 def CPL(Ps=None):
   """Cursor up Ps times and to the left margin."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="F")
+  escio.WriteCSI(params=[Ps], final="F")
 
 def CUB(Ps=None):
   """Cursor left Ps times."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="D")
+  escio.WriteCSI(params=[Ps], final="D")
 
 def CUD(Ps=None):
   """Cursor down Ps times."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="B")
+  escio.WriteCSI(params=[Ps], final="B")
 
 def CUF(Ps=None):
   """Cursor right Ps times."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="C")
+  escio.WriteCSI(params=[Ps], final="C")
 
 def CUP(point=None, row=None, col=None):
   """ Move cursor to |point| """
@@ -318,35 +320,19 @@ def CUP(point=None, row=None, col=None):
 
 def CUU(Ps=None):
   """Cursor up Ps times."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="A")
+  escio.WriteCSI(params=[Ps], final="A")
 
 def DA(Ps=None):
   """Request primary device attributes."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="c")
+  escio.WriteCSI(params=[Ps], final="c")
 
 def DA2(Ps=None):
   """Request secondary device attributes."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, prefix='>', final="c")
+  escio.WriteCSI(params=[Ps], prefix='>', final="c")
 
 def DCH(Ps=None):
   """Delete Ps characters at cursor."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="P")
+  escio.WriteCSI(params=[Ps], final="P")
 
 def DCS():
   """Device control string. Prefixes various commands."""
@@ -359,6 +345,11 @@ def DECALN():
 def DECBI():
   """Index left, scrolling region right if cursor at margin."""
   escio.Write(ESC + "6")
+
+def DECCARA(top, left, bottom, right, sgr):
+  """Change attributes in rectangle."""
+  AssertVTLevel(4, "DECCARA")
+  escio.WriteCSI(params=[top, left, bottom, right] + (sgr if sgr is not None else []), intermediate="$", final="r")
 
 def DECCRA(source_top=None, source_left=None, source_bottom=None,
            source_right=None, source_page=None, dest_top=None,
@@ -376,11 +367,7 @@ def DECCRA(source_top=None, source_left=None, source_bottom=None,
 
 def DECDC(Pn=None):
   """Delete column at cursor."""
-  if Pn is not None:
-    params = [Pn]
-  else:
-    params = []
-  escio.WriteCSI(params=params, intermediate="'", final="~")
+  escio.WriteCSI(params=[Pn], intermediate="'", final="~")
 
 def DECDHL(x):
   """Double-width, double-height line.
@@ -390,23 +377,12 @@ def DECDHL(x):
 
 def DECDSR(Ps, Pid=None, suppressSideChannel=False):
   """Send device status request. Does not read response."""
-  if Ps is None:
-    params = []
-  else:
-    if Pid is None:
-      params = [Ps]
-    else:
-      params = [Ps, Pid]
-  escio.WriteCSI(params=params, prefix='?', requestsReport=suppressSideChannel, final='n')
+  escio.WriteCSI(params=[Ps, Pid], prefix='?', requestsReport=suppressSideChannel, final='n')
 
 def DECELF(Pn=None):
   """Enable local functions."""
   AssertVTLevel(4, "DECELF")
-  if Pn is not None:
-    params = [Pn]
-  else:
-    params = []
-  escio.WriteCSI(params=params, intermediate="+", final="q")
+  escio.WriteCSI(params=[Pn], intermediate="+", final="q")
 
 def DECERA(Pt, Pl, Pb, Pr):
   """Erase rectangle."""
@@ -422,11 +398,7 @@ def DECFRA(Pch, Pt, Pl, Pb, Pr):
 
 def DECIC(Pn=None):
   """Insert column at cursor."""
-  if Pn is not None:
-    params = [Pn]
-  else:
-    params = []
-  escio.WriteCSI(params=params, intermediate="'", final="}")
+  escio.WriteCSI(params=[Pn], intermediate="'", final="}")
 
 def DECID():
   """Obsolete form of DA."""
@@ -435,11 +407,12 @@ def DECID():
 def DECLFKC(Pn=None):
   """Enable local function function key control."""
   AssertVTLevel(4, "DECLFKC")
-  if Pn is not None:
-    params = [Pn]
-  else:
-    params = []
-  escio.WriteCSI(params=params, intermediate="*", final="}")
+  escio.WriteCSI(params=[Pn], intermediate="*", final="}")
+
+def DECRARA(top, left, bottom, right, sgr):
+  """Reverse attributes in rectangle."""
+  AssertVTLevel(4, "DECRARA")
+  escio.WriteCSI(params=[top, left, bottom, right] + (sgr if sgr is not None else []), intermediate="$", final="t")
 
 def DECRC():
   """Restore the cursor and resets various attributes."""
@@ -480,20 +453,12 @@ def DECRESET(Pm):
 def DECSACE(Ps=None):
   """Set attribute change extent"""
   AssertVTLevel(4, "DECSACE")
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, intermediate="*", final="x")
+  escio.WriteCSI(params=[Ps], intermediate="*", final="x")
 
 def DECSASD(Ps=None):
   """Direct output to status line if Ps is 1, to main display if 0."""
   AssertVTLevel(3, "DECSASD")
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, intermediate='$', final="}")
+  escio.WriteCSI(params=[Ps], intermediate='$', final="}")
 
 def DECSC():
   """Saves the cursor."""
@@ -502,11 +467,7 @@ def DECSC():
 def DECSCA(Ps=None):
   """Turn on character protection if Ps is 1, off if 0."""
   AssertVTLevel(2, "DECSCA")
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, intermediate='"', final="q")
+  escio.WriteCSI(params=[Ps], intermediate='"', final="q")
 
 def DECSCL(level, sevenBit=None):
   """Level should be one of 61, 62, 63, or 64. sevenBit can be 0 or 1, or not
@@ -519,27 +480,15 @@ def DECSCL(level, sevenBit=None):
 
 def DECSCUSR(Ps=None):
   """Set cursor style 0 through 6, or default of 1."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, intermediate=' ', final="q")
+  escio.WriteCSI(params=[Ps], intermediate=' ', final="q")
 
 def DECSED(Ps=None):
   """Like ED but respects character protection."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, prefix='?', final="J")
+  escio.WriteCSI(params=[Ps], prefix='?', final="J")
 
 def DECSEL(Ps=None):
   """Like EL but respects character protection."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, prefix='?', final="K")
+  escio.WriteCSI(params=[Ps], prefix='?', final="K")
 
 def DECSERA(Pt, Pl, Pb, Pr):
   """Selective erase rectangle."""
@@ -558,38 +507,20 @@ def DECSLRM(Pl, Pr):
 def DECSMKR(Pn=None):
   """Set modifier key reporting."""
   AssertVTLevel(4, "DECSMKR")
-  if Pn is not None:
-    params = [Pn]
-  else:
-    params = []
-  escio.WriteCSI(params=params, intermediate="+", final="r")
+  escio.WriteCSI(params=[Pn], intermediate="+", final="r")
 
 def DECSNLS(Pn=None):
   """Set number of lines per screen."""
-  if Pn is not None:
-    params = [Pn]
-  else:
-    params = []
-  escio.WriteCSI(params=params, intermediate="*", final="|")
+  escio.WriteCSI(params=[Pn], intermediate="*", final="|")
 
 def DECSSDT(Pn=None):
   """Select status display type."""
   AssertVTLevel(3, "DECSSDT")
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, intermediate='$', final='~')
+  escio.WriteCSI(params=[Pn], intermediate='$', final='~')
 
 def DECSTBM(top=None, bottom=None):
   """Set Scrolling Region [top;bottom] (default = full size of window)."""
-  params = []
-  if top is not None:
-    params.append(top)
-  if bottom is not None:
-    params.append(bottom)
-
-  escio.WriteCSI(params=params, final="r")
+  escio.WriteCSI(params=[top, bottom], final='r')
 
 def DECSTR():
   """Soft reset."""
@@ -597,27 +528,15 @@ def DECSTR():
 
 def DL(Pn=None):
   """Delete |Pn| lines at the cursor. Default value is 1."""
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="M")
+  escio.WriteCSI(params=[Pn], final="M")
 
 def DSR(Ps, suppressSideChannel=False):
   """Send device status request. Does not read response."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, requestsReport=suppressSideChannel, final='n')
+  escio.WriteCSI(params=[Ps], requestsReport=suppressSideChannel, final='n')
 
 def ECH(Pn=None):
   """Erase |Pn| characters starting at the cursor. Default value is 1."""
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="X")
+  escio.WriteCSI(params=[Pn], final="X")
 
 def ED(Ps=None):
   """Erase characters, clearing display attributes. Works in or out of scrolling regions.
@@ -626,11 +545,7 @@ def ED(Ps=None):
   Ps = 1: From the beginning of the display through the cursor
   Ps = 2: The complete display
   """
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="J")
+  escio.WriteCSI(params=[Ps], final="J")
 
 def EL(Ps=None):
   """Erase in the active line.
@@ -639,11 +554,7 @@ def EL(Ps=None):
   Ps = 1: Erase to left of cursor
   Ps = 2: Erase whole line
   """
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="K")
+  escio.WriteCSI(params=[Ps], final="K")
 
 def EPA():
   """End protected area."""
@@ -651,20 +562,12 @@ def EPA():
 
 def HPA(Pn=None):
   """Position the cursor at the Pn'th column. Default value is 1."""
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="`")
+  escio.WriteCSI(params=[Pn], final="`")
 
 def HPR(Pn=None):
   """Position the cursor at the Pn'th column relative to its current position.
   Default value is 1."""
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="a")
+  escio.WriteCSI(params=[Pn], final="a")
 
 def HTS():
   """Set a horizontal tab stop."""
@@ -686,19 +589,11 @@ def HVP(point=None, row=None, col=None):
 
 def ICH(Pn=None):
   """ Insert |Pn| blanks at cursor. Cursor does not move. """
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="@")
+  escio.WriteCSI(params=[Pn], final="@")
 
 def IL(Pn=None):
   """Insert |Pn| blank lines after the cursor. Default value is 1."""
-  if Pn is None:
-    params = []
-  else:
-    params = [Pn]
-  escio.WriteCSI(params=params, final="L")
+  escio.WriteCSI(params=[Pn], final="L")
 
 def IND():
   """Move cursor down one line."""
@@ -720,11 +615,7 @@ def PM():
 
 def REP(Ps=None):
   """Repeat the preceding character |Ps| times. Undocumented default is 1."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="b")
+  escio.WriteCSI(params=[Ps], final="b")
 
 def ResetSpecialColor(*args):
   params = ["105"]
@@ -747,41 +638,23 @@ def RIS():
 
 def RM(Pm=None):
   """Reset mode."""
-  if Pm is None:
-    params = []
-  else:
-    params = [Pm]
-  escio.WriteCSI(params=params, final="l")
+  escio.WriteCSI(params=[Pm], final="l")
 
 def RM_Title(Ps1, Ps2=None):
   """Reset title mode."""
-  params = [Ps1]
-  if Ps2 is not None:
-    params.append(Ps2)
-  escio.WriteCSI(params=params, prefix=">", final="T")
+  escio.WriteCSI(params=[Ps1, Ps2], prefix=">", final="T")
 
 def SD(Ps=None):
   """Scroll down by |Ps| lines. Default value is 1."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="T")
+  escio.WriteCSI(params=[Ps], final="T")
 
 def SM(Pm=None):
   """Set mode."""
-  if Pm is None:
-    params = []
-  else:
-    params = [Pm]
-  escio.WriteCSI(params=params, final="h")
+  escio.WriteCSI(params=[Pm], final="h")
 
 def SM_Title(Ps1, Ps2=None):
   """Set title mode."""
-  params = [Ps1]
-  if Ps2 is not None:
-    params.append(Ps2)
-  escio.WriteCSI(params=params, prefix=">", final="t")
+  escio.WriteCSI(params=[Ps1, Ps2], prefix=">", final="t")
 
 def SOS():
   """Start of string."""
@@ -793,7 +666,7 @@ def SPA():
 
 def SGR(*args):
   """Select graphic rendition. Params is an array of numbers."""
-  escio.WriteCSI(params=args, final="m")
+  return escio.WriteCSI(params=args, final="m")
 
 def ST():
   """String terminator."""
@@ -801,35 +674,19 @@ def ST():
 
 def SU(Ps=None):
   """Scroll up by |Ps| lines. Default value is 1."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="S")
+  escio.WriteCSI(params=[Ps], final="S")
 
 def TBC(Ps=None):
   """Clear tab stop. Default arg is 0 (clear tabstop at cursor)."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="g")
+  escio.WriteCSI(params=[Ps], final="g")
 
 def VPA(Ps=None):
   """Move to line |Ps|. Default value is 1."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="d")
+  escio.WriteCSI(params=[Ps], final="d")
 
 def VPR(Ps=None):
   """Move down by |Ps| rows. Default value is 1."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, final="e")
+  escio.WriteCSI(params=[Ps], final="e")
 
 def XTREPORTSGR(rectangle):
   """Report selected graphic rendition (XTREPORTSGR), xterm.  The response is
@@ -842,29 +699,14 @@ def XTREPORTSGR(rectangle):
 
 def XTERM_RESTORE(Ps=None):
   """Restore given DEC private mode parameters."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, prefix="?", final="r")
+  escio.WriteCSI(params=[Ps], prefix="?", final="r")
 
 def XTERM_SAVE(Ps=None):
   """Save given DEC private mode parameters."""
-  if Ps is None:
-    params = []
-  else:
-    params = [Ps]
-  escio.WriteCSI(params=params, prefix="?", final="s")
+  escio.WriteCSI(params=[Ps], prefix="?", final="s")
 
 def XTERM_WINOPS(Ps1=None, Ps2=None, Ps3=None):
-  if Ps3 is not None:
-    params = [Ps1, Ps2, Ps3]
-  elif Ps2 is not None:
-    params = [Ps1, Ps2]
-  elif Ps1 is not None:
-    params = [Ps1]
-  else:
-    params = []
+  """Execute one of xterm's window-operations."""
   requestsReport = Ps1 in [WINOP_REPORT_WINDOW_STATE,
                            WINOP_REPORT_WINDOW_POSITION,
                            WINOP_REPORT_WINDOW_SIZE_PIXELS,
@@ -872,7 +714,7 @@ def XTERM_WINOPS(Ps1=None, Ps2=None, Ps3=None):
                            WINOP_REPORT_SCREEN_SIZE_CHARS,
                            WINOP_REPORT_ICON_LABEL,
                            WINOP_REPORT_WINDOW_TITLE]
-  escio.WriteCSI(params=params, final="t", requestsReport=requestsReport)
+  escio.WriteCSI(params=[Ps1, Ps2, Ps3], final="t", requestsReport=requestsReport)
 
 def ReverseWraparound():
   '''
@@ -884,3 +726,38 @@ def ReverseWraparound():
   if escargs.args.xterm_reverse_wrap >= 383:
     return XTREVWRAP2   # since xterm 383
   return XTREVWRAP      # since xterm 380
+
+def enable_dec_mode(Pn, Sm):
+  """Enable or disable a DEC mode."""
+  if Sm:
+    DECSET(Pn)
+  else:
+    DECRESET(Pn)
+
+def is_set_SGR(code):
+  """Check if a code matches one of the sets from a list of SGR-pairs."""
+  for sm, _rm in SGR_PAIRS:
+    if code == sm:
+      return True
+
+  return False
+
+def is_reset_SGR(code):
+  """Check if a code matches one of the resets from a list of SGR-pairs."""
+  for _sm, rm in SGR_PAIRS:
+    if code == rm:
+      return True
+
+  return False
+
+def set_all_margins(top, left, bottom, right):
+  """Set the LR and TB margins."""
+  DECSET(DECLRMM)
+  DECSLRM(left, right)
+  DECSTBM(top, bottom)
+  return esctypes.Rect(left, top, right, bottom)
+
+def reset_all_margins():
+  """Reset the LR and TB margins."""
+  DECRESET(DECLRMM)
+  DECSTBM()

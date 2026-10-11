@@ -8,8 +8,6 @@ from tests.sgr import SGRTests
 class IndexedColorSGRTests(SGRTests):
   """Indexed colors are the 8 "ANSI" colors, the later aixterm 16, and the
   xterm 256.  The index is meaningless because it refers to a palette entry."""
-  def __init__(self):
-    SGRTests.__init__(self)
 
   def test_SGR_IndexedForeground(self):
     """Tests indexed foreground color support."""

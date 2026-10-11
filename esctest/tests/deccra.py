@@ -13,16 +13,20 @@ class DECCRATests():
   """Copy rectangular area."""
 
   @classmethod
-  def prepare(cls):
+  def data(cls):
+    return ["abcdefgh",
+            "ijklmnop",
+            "qrstuvwx",
+            "yz012345",
+            "ABCDEFGH",
+            "IJKLMNOP",
+            "QRSTUVWX",
+            "YZ6789!@"]
+
+  def prepare(self):
     esccmd.CUP(Point(1, 1))
-    escio.Write("abcdefgh" + CR + LF)
-    escio.Write("ijklmnop" + CR + LF)
-    escio.Write("qrstuvwx" + CR + LF)
-    escio.Write("yz012345" + CR + LF)
-    escio.Write("ABCDEFGH" + CR + LF)
-    escio.Write("IJKLMNOP" + CR + LF)
-    escio.Write("QRSTUVWX" + CR + LF)
-    escio.Write("YZ6789!@" + CR + LF)
+    for line in self.data():
+      escio.Write(line + CR + LF)
 
   @vtLevel(4)
   @knownBug(terminal="iTerm2", reason="Not implemented")

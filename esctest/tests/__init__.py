@@ -78,7 +78,6 @@
 # No-op:
 #           Ps = 5 1  -> reserved for Emacs shell.
 
-
 from tests.apc import APCTests
 from tests.bs import BSTests
 from tests.cbt import CBTTests
@@ -101,6 +100,8 @@ from tests.dch import DCHTests
 from tests.dcs import DCSTests
 from tests.decaln import DECALNTests
 from tests.decbi import DECBITests
+from tests.deccara import DECCARA_RectangleTests
+from tests.deccara import DECCARA_StreamTests
 from tests.deccra import DECCRATests
 from tests.decdc import DECDCTests
 from tests.decdsr import DECDSRTests
@@ -109,6 +110,8 @@ from tests.decfi import DECFITests
 from tests.decfra import DECFRATests
 from tests.decic import DECICTests
 from tests.decid import DECIDTests
+from tests.decrara import DECRARA_RectangleTests
+from tests.decrara import DECRARA_StreamTests
 from tests.decrc import DECRCTests
 from tests.decrqm import DECRQMTests
 from tests.decrqss import DECRQSSTests
@@ -118,8 +121,8 @@ from tests.decsel import DECSELTests
 from tests.decsera import DECSERATests
 from tests.decset import DECSETTests
 from tests.decset_decawm import DECSET_DECAWM_Tests
-from tests.decset_decom import DECSET_DECOM_Tests
 from tests.decset_declrmm import DECSET_DECLRMM_Tests
+from tests.decset_decom import DECSET_DECOM_Tests
 from tests.decset_revwrap import DECSET_RevWrap_Tests
 from tests.decset_tite_inhibit import DECSET_TiteInhibit_Tests
 from tests.decstbm import DECSTBMTests
@@ -150,9 +153,9 @@ from tests.s8c1t import S8C1TTests
 from tests.scorc import SCORCTests
 from tests.sd import SDTests
 from tests.sgr import SGRTests
-from tests.sgr_nocolor import NonColorSGRTests
-from tests.sgr_indexed import IndexedColorSGRTests
 from tests.sgr_direct import DirectColorSGRTests
+from tests.sgr_indexed import IndexedColorSGRTests
+from tests.sgr_nocolor import NonColorSGRTests
 from tests.sm import SMTests
 from tests.sm_title import SMTitleTests
 from tests.sos import SOSTests
@@ -187,6 +190,8 @@ tests = [
     DCSTests,
     DECALNTests,
     DECBITests,
+    DECCARA_RectangleTests,
+    DECCARA_StreamTests,
     DECCRATests,
     DECDCTests,
     DECDSRTests,
@@ -195,6 +200,8 @@ tests = [
     DECFRATests,
     DECICTests,
     DECIDTests,
+    DECRARA_RectangleTests,
+    DECRARA_StreamTests,
     DECRCTests,
     DECRQMTests,
     DECRQSSTests,

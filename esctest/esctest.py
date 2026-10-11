@@ -32,6 +32,7 @@ def init():
   esc.vtLevel = escargs.args.max_vt_level
 
   escio.Init()
+  esccmd.Init()
 
 def shutdown():
   '''Turn off terminal modes used for testing.'''

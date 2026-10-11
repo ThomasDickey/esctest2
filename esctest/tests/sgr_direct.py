@@ -33,8 +33,6 @@ class DirectColorSGRTests(SGRTests):
   documented value of 0 for RGB would be acceptable, or omitted.  Any
   other value would be an error.
   """
-  def __init__(self):
-    SGRTests.__init__(self)
 
   def test_SGR_DirectForeground_Default(self):
     """Tests direct color foreground with default colorspace."""

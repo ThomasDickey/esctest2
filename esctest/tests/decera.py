@@ -1,14 +1,14 @@
 import esc
 import esccmd
 
-from tests.decrectops import FillRectangleTests
+from tests.rectangle_fill import RectangleFillTests
 from escutil import knownBug
 
-class DECERATests(FillRectangleTests):
-  def fill(self, top=None, left=None, bottom=None, right=None):
+class DECERATests(RectangleFillTests):
+  def fill(self, top=None, left=None, bottom=None, right=None, character=None):
     esccmd.DECERA(top, left, bottom, right)
 
-  def characters(self, point, count):
+  def characters(self, _point, count):
     return esc.blank() * count
 
   @knownBug(terminal="iTerm2beta", reason="Erase fills rather than clears.")

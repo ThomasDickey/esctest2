@@ -1,14 +1,18 @@
+"""These are functions for testing rectangle operations."""
+
 import esccmd
 
-from tests.decrectops import FillRectangleTests
+from tests.rectangle_fill import RectangleFillTests
 
 CHARACTER = "%"
 
-class DECFRATests(FillRectangleTests):
-  def fill(self, top=None, left=None, bottom=None, right=None):
-    esccmd.DECFRA(str(ord(CHARACTER)), top, left, bottom, right)
+class DECFRATests(RectangleFillTests):
+  """These are functions for testing DECFRA (Fill Rectangular Area)."""
 
-  def characters(self, point, count):
+  def fill(self, top=None, left=None, bottom=None, right=None, character=ord(CHARACTER)):
+    esccmd.DECFRA(character, top, left, bottom, right)
+
+  def characters(self, _point, count):
     return CHARACTER * count
 
   def test_DECFRA_basic(self):
@@ -19,6 +23,12 @@ class DECFRATests(FillRectangleTests):
 
   def test_DECFRA_defaultArgs(self):
     self.fillRectangle_defaultArgs()
+
+  def test_DECFRA_defaultArgsCharacterNone(self):
+    self.fillRectangle_defaultArgsCharacter(None)
+
+  def test_DECFRA_defaultArgsCharacterZero(self):
+    self.fillRectangle_defaultArgsCharacter(0)
 
   def test_DECFRA_respectsOriginMode(self):
     self.fillRectangle_respectsOriginMode()
@@ -31,3 +41,6 @@ class DECFRATests(FillRectangleTests):
 
   def test_DECFRA_ignoresMargins(self):
     self.fillRectangle_ignoresMargins()
+
+  def test_DECFRA_outsideMarginsInOriginMode(self):
+    self.fillRectangle_outsideMarginsInOriginMode()

@@ -154,3 +154,26 @@ class DECSTBMTests():
 
     # Verify the cursor is at the last line on the page.
     AssertEQ(GetCursorPosition().y(), size.height())
+
+  @classmethod
+  def test_DECSTBM_SetTop(cls):
+    """Set only the top margin, check that the default for bottom is screen bottom."""
+    esccmd.CUP(Point(1, 3))
+    escio.Write("x")
+    size = GetScreenSize()
+    esccmd.DECSTBM(2, None)
+    esccmd.CUP(Point(1, size.height()))
+    escio.Write(CR + LF)
+    AssertScreenCharsInRectEqual(Rect(1, 2, 1, 3), ["x", empty()])
+    AssertEQ(GetCursorPosition().y(), size.height())
+
+  @classmethod
+  def test_DECSTBM_SetBottom(cls):
+    """Set only the bottom margin, check that the default for top is 1."""
+    esccmd.DECSTBM(None, 3)
+    esccmd.CUP(Point(1, 2))
+    escio.Write("1" + CR + LF)
+    escio.Write("2" + CR + LF)
+    escio.Write("3" + CR + LF)
+    escio.Write("4")
+    AssertScreenCharsInRectEqual(Rect(1, 1, 1, 3), ["2", "3", "4"])

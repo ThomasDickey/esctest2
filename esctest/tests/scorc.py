@@ -2,8 +2,6 @@ import esccmd
 from tests.save_restore_cursor import SaveRestoreCursorTests
 
 class SCORCTests(SaveRestoreCursorTests):
-  def __init__(self):
-    SaveRestoreCursorTests.__init__(self)
 
   @classmethod
   def saveCursor(cls):

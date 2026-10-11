@@ -446,6 +446,86 @@ def GetChecksumOfRect(rect):
   LogDebug("GetChecksum " + str_pid + " = " + hex_checksum)
   return int(hex_checksum, 16)
 
+def AssertRectMatchesSGRParams(rect, subrect, match, submatch):
+  """Checks that the cells in rect contain at least the required codes and none of the
+  disallowed codes, except for the cells in subrect which must at least contain the
+  subrequired codes and none of the subdisallowed codes."""
+  global gHaveAsserted
+  gHaveAsserted = True
+
+  AssertVTLevel(4, "checksum")
+
+  required, disallowed = match
+  subrequired, subdisallowed = submatch
+
+  LogDebug("AssertRectMatchesSGRParams rect %s subrect %s match %s submatch %s" %
+             (str(rect), str(subrect), str(match), str(submatch)))
+
+  # Check each point individually.
+
+  # |actual| and |expected| will form human-readable arrays of lines,
+  # containing a "." for a matching point in the rect, a "*" for
+  # a matching point in the subrect, a "!" for a point where a
+  # required code is not found, "X" for a point where a
+  # disallowed code is found, and "#" for a point where both a
+  # required code is not found and a disallowed code found.
+
+  actual = []
+  expected = []
+  # Additional information about mismatches.
+  errorLocations = []
+  for point in rect.points():
+    y = point.y() - rect.top()
+
+    params = ReadGraphicRendition(Rect(point.x(), point.y(), point.x(), point.y()))
+    required_params = subrequired if subrect.contains(point) else required
+    disallowed_params = subdisallowed if subrect.contains(point) else disallowed
+
+    missing_required = []
+    for code in required_params:
+      if code not in params:
+        missing_required += [code]
+
+    if len(missing_required) > 0:
+      errorLocations.append("At %s SGR codes %s expected but got %s" % (
+        str(point),
+        str(missing_required),
+        str(params)))
+
+    have_disallowed = []
+    for code in disallowed_params:
+      if code in params:
+        have_disallowed += [code]
+
+    if len(have_disallowed) > 0:
+      errorLocations.append("At %s SGR codes %s disallowed but got %s" % (
+        str(point),
+        str(have_disallowed),
+        str(params)))
+
+    if len(actual) <= y:
+      actual.append("")
+    if len(missing_required) > 0 and len(have_disallowed):
+      actual[y] += "#"
+    elif len(missing_required) > 0:
+      actual[y] += "!"
+    elif len(have_disallowed) > 0:
+      actual[y] += "X"
+    elif subrect.contains(point):
+      actual[y] += "*"
+    else:
+      actual[y] += "."
+
+    if len(expected) <= y:
+      expected.append("")
+    if subrect.contains(point):
+      expected[y] += '*'
+    else:
+      expected[y] += '.'
+
+  if len(errorLocations) > 0:
+    Raise(esctypes.SGRInRectException(errorLocations, actual, expected))
+
 def vtLevel(minimum):
   """Defines the minimum VT level the terminal must be capable of to succeed."""
   def decorator(func):
