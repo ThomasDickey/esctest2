@@ -93,7 +93,7 @@ class RectangleAttrTests():
 
   @vtLevel(4)
   def changeRectangle_attributeSetAndReset(self):
-    """Use both SGR set and reset for the each attribute in the change."""
+    """Use both SGR set and reset for each attribute in the change."""
 
     attr = esccmd.SGR(esccmd.SGR_BOLD, esccmd.SGR_UNDERLINE)
     self.prepare()
