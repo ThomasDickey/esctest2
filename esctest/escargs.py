@@ -51,6 +51,10 @@ parser.add_argument("--xterm-reverse-wrap",
                     help="Specify version-specific xterm reverse-wrap movement.",
                     type=int,
                     default=0)
+parser.add_argument("--xterm-version",
+                    help="Specify version-specific xterm functionality.",
+                    type=int,
+                    default=0)
 parser.add_argument("--window-id",
                     help="X Window identifier",
                     default=0,

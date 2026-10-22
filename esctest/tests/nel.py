@@ -11,6 +11,8 @@ from escutil import vtLevel
 from esctypes import Point, Rect
 
 class NELTests():
+  """According to DEC 070, NEL has the same effect as LF with New Line Mode
+  (LNM) enabled.  See sm.py for related tests."""
 
   @classmethod
   def test_NEL_Basic(cls):
@@ -79,36 +81,42 @@ class NELTests():
   @vtLevel(4)
   def test_NEL_MovesDoesNotScrollOutsideLeftRight(cls):
     """Cursor moves down but won't scroll when outside left-right region."""
-    esccmd.DECSTBM(2, 5)
+    top = 2
+    left = 2
+    right = 5
+    bottom = 5
+    esccmd.DECSTBM(top, bottom)
     esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(2, 5)
-    esccmd.CUP(Point(3, 5))
+    esccmd.DECSLRM(left, right)
+
+    esccmd.CUP(Point(left + 1, bottom))
     escio.Write("x")
 
-    # Move past bottom margin but to the right of the left-right region
-    esccmd.CUP(Point(6, 5))
+    # Try to move past bottom margin but to the right of the left-right region
+    esccmd.CUP(Point(right + 1, bottom))
     esccmd.NEL()
     # Cursor won't pass bottom or scroll.
-    AssertEQ(GetCursorPosition(), Point(2, 5))
-    AssertScreenCharsInRectEqual(Rect(3, 5, 3, 5), ["x"])
+    AssertEQ(GetCursorPosition(), Point(left, bottom))
+    AssertScreenCharsInRectEqual(Rect(left + 1, bottom, 3, bottom), ["x"])
 
     # Cursor can move down a line without scrolling.
-    esccmd.CUP(Point(6, 4))
+    esccmd.CUP(Point(right + 1, bottom - 1))
     esccmd.NEL()
-    AssertEQ(GetCursorPosition(), Point(2, 5))
+    AssertEQ(GetCursorPosition(), Point(left, bottom))
 
     # Try to move past the bottom of the screen but to the right of the left-right region
     height = GetScreenSize().height()
-    esccmd.CUP(Point(6, height))
+    esccmd.CUP(Point(right + 1, height))
     esccmd.NEL()
-    AssertEQ(GetCursorPosition(), Point(2, height))
-    AssertScreenCharsInRectEqual(Rect(3, 5, 3, 5), ["x"])
+    col = left if escargs.args.xterm_version < 413 else 1
+    AssertEQ(GetCursorPosition(), Point(col, height))
+    AssertScreenCharsInRectEqual(Rect(left + 1, bottom, left + 1, bottom), ["x"])
 
-    # Move past bottom margin but to the left of the left-right region
-    esccmd.CUP(Point(1, 5))
+    # Try to move past bottom margin but to the left of the left-right region
+    esccmd.CUP(Point(1, bottom))
     esccmd.NEL()
-    AssertEQ(GetCursorPosition(), Point(1, 5))
-    AssertScreenCharsInRectEqual(Rect(3, 5, 3, 5), ["x"])
+    AssertEQ(GetCursorPosition(), Point(1, bottom))
+    AssertScreenCharsInRectEqual(Rect(left + 1, bottom, left + 1, bottom), ["x"])
 
     # Try to move past the bottom of the screen but to the left of the left-right region
     height = GetScreenSize().height()

@@ -23,6 +23,13 @@ def init():
   parser = escargs.parser
   escargs.args = parser.parse_args()
 
+  if escargs.args.expected_terminal == "xterm":
+    if escargs.args.xterm_version > 0:
+      if escargs.args.xterm_checksum == 0:  
+        escargs.args.xterm_checksum = escargs.args.xterm_version
+      if escargs.args.xterm_reverse_wrap == 0:  
+        escargs.args.xterm_reverse_wrap = escargs.args.xterm_version
+
   open(escargs.args.logfile, "wb")
   global log
   log = ""
