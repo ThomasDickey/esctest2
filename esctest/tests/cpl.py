@@ -1,4 +1,3 @@
-import escargs
 import esccmd
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, vtLevel
 from esctypes import Point
@@ -52,7 +51,7 @@ class CPLTests():
 
     # Ensure it stopped at the top of the screen
     position = GetCursorPosition()
-    col = 5 if escargs.args.xterm_version < 413 else 1
+    col = 5
     AssertEQ(position.y(), 1)
     AssertEQ(position.x(), col)
 

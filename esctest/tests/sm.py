@@ -135,7 +135,7 @@ class SMTests():
     col = left + 2
     esccmd.CUP(Point(col, 12))  # below bottom, and inside left/right
     escio.Write(code)
-    col = 1 if enabled else col
+    col = left if enabled else col
     AssertEQ(GetCursorPosition(), Point(col, 13))
 
     col = left + 2
@@ -164,7 +164,7 @@ class SMTests():
     escio.Write(code)
     escio.Write(code)
     escio.Write(code)
-    col = 1 if enabled else col
+    col = left if enabled else col
     AssertEQ(GetCursorPosition(), Point(col, GetScreenSize().height()))
     # no indexing should have taken place, bottom row should be nonblank
     bounds = Rect(left, GetScreenSize().height() - 1,

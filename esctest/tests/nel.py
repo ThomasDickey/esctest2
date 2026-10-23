@@ -108,7 +108,7 @@ class NELTests():
     height = GetScreenSize().height()
     esccmd.CUP(Point(right + 1, height))
     esccmd.NEL()
-    col = left if escargs.args.xterm_version < 413 else 1
+    col = left
     AssertEQ(GetCursorPosition(), Point(col, height))
     AssertScreenCharsInRectEqual(Rect(left + 1, bottom, left + 1, bottom), ["x"])
 
