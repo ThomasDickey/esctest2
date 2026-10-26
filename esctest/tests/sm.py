@@ -1,4 +1,5 @@
 from esc import empty, LF, VT, FF
+import escargs
 import esccmd
 import escio
 import esc
@@ -129,20 +130,25 @@ class SMTests():
     col = 20
     esccmd.CUP(Point(col, 8))   # inside top/bottom, and after right
     escio.Write(code)
-    col = left if enabled else col
+    if enabled:
+      col = col if (escargs.args.xterm_margin_opts & 4) else 1
+      if escargs.args.xterm_version < 413:
+        col = left
     AssertEQ(GetCursorPosition(), Point(col, 9))
 
     col = left + 2
     esccmd.CUP(Point(col, 12))  # below bottom, and inside left/right
     escio.Write(code)
-    col = left if enabled else col
+    if enabled:
+      col = left if (escargs.args.xterm_margin_opts & 1) else 1
     AssertEQ(GetCursorPosition(), Point(col, 13))
 
     col = left + 2
     row = top - 1
     esccmd.CUP(Point(col, row)) # inside top/bottom, and inside left/right
     escio.Write(code)
-    col = left if enabled else col
+    if enabled:
+      col = left if (escargs.args.xterm_margin_opts & 1) else 1
     AssertEQ(GetCursorPosition(), Point(col, top))
 
     col = left + 2
@@ -151,12 +157,16 @@ class SMTests():
     escio.Write(code)
     escio.Write(code)
     escio.Write(code)
-    col = left if enabled else col
+    if enabled:
+      col = left if (escargs.args.xterm_margin_opts & 1) else 1
     AssertEQ(GetCursorPosition(), Point(col, bottom))
     # last two rows of scroll region should be blank
     bounds = Rect(left, bottom - 1,
                   left, bottom)
-    AssertScreenCharsInRectEqual(bounds, [" "," "])
+    if col == 1:
+      AssertScreenCharsInRectEqual(bounds, ["E","E"])
+    else:
+      AssertScreenCharsInRectEqual(bounds, [" "," "])
 
     col = left + 2
     row = GetScreenSize().height() - 1
@@ -164,7 +174,8 @@ class SMTests():
     escio.Write(code)
     escio.Write(code)
     escio.Write(code)
-    col = left if enabled else col
+    if enabled:
+      col = left if (escargs.args.xterm_margin_opts & 1) else 1
     AssertEQ(GetCursorPosition(), Point(col, GetScreenSize().height()))
     # no indexing should have taken place, bottom row should be nonblank
     bounds = Rect(left, GetScreenSize().height() - 1,

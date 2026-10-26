@@ -29,6 +29,11 @@ def init():
         escargs.args.xterm_checksum = escargs.args.xterm_version
       if escargs.args.xterm_reverse_wrap == 0:  
         escargs.args.xterm_reverse_wrap = escargs.args.xterm_version
+      if escargs.args.xterm_margin_opts < 0:
+        escargs.args.xterm_margin_opts = 7 if escargs.args.xterm_version < 413 else 0
+
+  if escargs.args.xterm_margin_opts < 0:
+    escargs.args.xterm_margin_opts = 0
 
   open(escargs.args.logfile, "wb")
   global log

@@ -7,6 +7,7 @@ from escutil import AssertScreenCharsInRectEqual
 from escutil import GetCursorPosition
 from escutil import knownBug
 from escutil import vtLevel
+import escargs
 import esccmd
 import escio
 
@@ -61,14 +62,16 @@ class DECSET_DECLRMM_Tests():
   @vtLevel(4)
   def test_DECSET_DECLRMM_SetLeft(cls):
     """Test with only the left-margin set."""
+    left = 4
     esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(4, None)
+    esccmd.DECSLRM(left, None)
     esccmd.CUP(Point(8, 1))
     escio.Write(CR)
+    col = left if escargs.args.xterm_margin_opts & 1 else 1
     escio.Write("abcdefgh")
     esccmd.DECRESET(esccmd.DECLRMM)
 
-    AssertScreenCharsInRectEqual(Rect(4, 1, 11, 1), ["abcdefgh"])
+    AssertScreenCharsInRectEqual(Rect(col, 1, col + 7, 1), ["abcdefgh"])
 
     esccmd.CUP(Point(8, 1))
     escio.Write(CR)

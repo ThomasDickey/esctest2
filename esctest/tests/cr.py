@@ -1,4 +1,5 @@
 import esc
+import escargs
 import esccmd
 import escio
 from escutil import AssertEQ, AssertScreenCharsInRectEqual, GetCursorPosition, vtLevel
@@ -21,7 +22,8 @@ class CRTests():
     esccmd.CUP(Point(6, 1))
     escio.Write(esc.CR)
     esccmd.DECRESET(esccmd.DECLRMM)
-    AssertEQ(GetCursorPosition(), Point(5, 1))
+    col = 5 if escargs.args.xterm_margin_opts & 1 else 1
+    AssertEQ(GetCursorPosition(), Point(col, 1))
 
   @classmethod
   @vtLevel(4)
@@ -41,8 +43,9 @@ class CRTests():
     esccmd.DECSLRM(5, 10)
     esccmd.CUP(Point(5, 1))
     escio.Write(esc.CR)
+    col = 5 if escargs.args.xterm_margin_opts & 1 else 1
     esccmd.DECRESET(esccmd.DECLRMM)
-    AssertEQ(GetCursorPosition(), Point(5, 1))
+    AssertEQ(GetCursorPosition(), Point(col, 1))
 
   @classmethod
   @vtLevel(4)
