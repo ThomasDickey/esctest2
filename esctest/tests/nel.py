@@ -2,6 +2,7 @@ from esc import empty, S7C1T, S8C1T
 import escargs
 import esccmd
 import escio
+import margins
 from escutil import AssertEQ
 from escutil import AssertScreenCharsInRectEqual
 from escutil import GetCursorPosition
@@ -85,6 +86,7 @@ class NELTests():
     left = 2
     right = 5
     bottom = 5
+    bounds = Rect(left, top, right, bottom)
     esccmd.DECSTBM(top, bottom)
     esccmd.DECSET(esccmd.DECLRMM)
     esccmd.DECSLRM(left, right)
@@ -93,24 +95,27 @@ class NELTests():
     escio.Write("x")
 
     # Try to move past bottom margin but to the right of the left-right region
-    esccmd.CUP(Point(right + 1, bottom))
+    start = Point(right + 1, bottom)
+    esccmd.CUP(start)
     esccmd.NEL()
     # Cursor won't pass bottom or scroll.
-    col = left if escargs.args.xterm_margin_opts & 1 else 1
+    col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, bottom))
     AssertScreenCharsInRectEqual(Rect(left + 1, bottom, 3, bottom), ["x"])
 
     # Cursor can move down a line without scrolling.
-    esccmd.CUP(Point(right + 1, bottom - 1))
+    start = Point(right + 1, bottom - 1)
+    esccmd.CUP(start)
     esccmd.NEL()
-    col = left if escargs.args.xterm_margin_opts & 1 else 1
+    col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, bottom))
 
     # Try to move past the bottom of the screen but to the right of the left-right region
     height = GetScreenSize().height()
-    esccmd.CUP(Point(right + 1, height))
+    start = Point(right + 1, height)
+    esccmd.CUP(start)
     esccmd.NEL()
-    col = left if escargs.args.xterm_margin_opts & 4 else 1
+    col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, height))
     AssertScreenCharsInRectEqual(Rect(left + 1, bottom, left + 1, bottom), ["x"])
 

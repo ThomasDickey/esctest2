@@ -3,6 +3,7 @@
 from esc import CR, LF
 import esccmd
 import escio
+import margins
 from escutil import AssertEQ
 from escutil import AssertCharHasSGR
 from escutil import AssertRectMatchesSGRParams
@@ -191,7 +192,7 @@ class RectangleAttrTests():
     esccmd.SGR()
 
     # Set margins starting at 2 and 2
-    _margins = esccmd.set_all_margins(2, 2, 9, 9)
+    _margins = margins.set_all(2, 2, 9, 9)
     esccmd.enable_dec_mode(esccmd.DECOM, True)
 
     # Change from 1,1 to 3,3 - with origin mode, that's 2,2 to 4,4
@@ -202,7 +203,7 @@ class RectangleAttrTests():
                 right=3,
                 sgr=attrchange)
 
-    esccmd.reset_all_margins()
+    margins.reset_all()
     esccmd.enable_dec_mode(esccmd.DECOM, False)
 
     AssertRectMatchesSGRParams(self.datarect(),
@@ -270,7 +271,7 @@ class RectangleAttrTests():
     self.prepare()
     esccmd.SGR()
 
-    _margins = esccmd.set_all_margins(3, 3, 6, 6)
+    _margins = margins.set_all(3, 3, 6, 6)
 
     attrchange = [esccmd.SGR_BOLD]
     self.change(top=5,
@@ -279,7 +280,7 @@ class RectangleAttrTests():
                 right=7,
                 sgr=attrchange)
 
-    esccmd.reset_all_margins()
+    margins.reset_all()
 
     # Did it ignore the margins?
     AssertRectMatchesSGRParams(self.datarect(),
@@ -294,7 +295,7 @@ class RectangleAttrTests():
     self.prepare()
     esccmd.SGR()
 
-    _margins = esccmd.set_all_margins(2, 2, 5, 5)
+    _margins = margins.set_all(2, 2, 5, 5)
     esccmd.enable_dec_mode(esccmd.DECOM, True)
 
     # Change from 5,5 to 8,8 - with origin mode, that's 6,6 to 9,9
@@ -305,7 +306,7 @@ class RectangleAttrTests():
                 right=8,
                 sgr=attrchange)
 
-    esccmd.reset_all_margins()
+    margins.reset_all()
     esccmd.enable_dec_mode(esccmd.DECOM, False)
 
     AssertRectMatchesSGRParams(self.datarect(),

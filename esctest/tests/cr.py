@@ -1,7 +1,7 @@
 import esc
-import escargs
 import esccmd
 import escio
+import margins
 from escutil import AssertEQ, AssertScreenCharsInRectEqual, GetCursorPosition, vtLevel
 from esctypes import Point, Rect
 
@@ -17,12 +17,16 @@ class CRTests():
   @vtLevel(4)
   def test_CR_MovesToLeftMarginWhenRightOfLeftMargin(cls):
     """Move the cursor to the left margin if it starts right of it."""
+    left = 5
+    right = 10
+    bounds = Rect(left, 0, right, 0)
     esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 10)
-    esccmd.CUP(Point(6, 1))
+    esccmd.DECSLRM(left, right)
+    start = Point(6, 1)
+    esccmd.CUP(start)
     escio.Write(esc.CR)
     esccmd.DECRESET(esccmd.DECLRMM)
-    col = 5 if escargs.args.xterm_margin_opts & 1 else 1
+    col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, 1))
 
   @classmethod
@@ -39,11 +43,15 @@ class CRTests():
   @classmethod
   @vtLevel(4)
   def test_CR_StaysPutWhenAtLeftMargin(cls):
+    left = 5
+    right = 10
+    bounds = Rect(left, 0, right, 0)
     esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 10)
-    esccmd.CUP(Point(5, 1))
+    esccmd.DECSLRM(left, right)
+    start = Point(left, 1)
+    esccmd.CUP(start)
     escio.Write(esc.CR)
-    col = 5 if escargs.args.xterm_margin_opts & 1 else 1
+    col = margins.lr_with_cr(start, bounds)
     esccmd.DECRESET(esccmd.DECLRMM)
     AssertEQ(GetCursorPosition(), Point(col, 1))
 

@@ -6,7 +6,6 @@ from escutil import GetIndexedColors
 import escargs
 import escio
 import escoding
-import esctypes
 
 # DECSET/DECRESET (mixture of DEC and XTerm modes)
 DECCKM                              = 1
@@ -749,15 +748,3 @@ def is_reset_SGR(code):
       return True
 
   return False
-
-def set_all_margins(top, left, bottom, right):
-  """Set the LR and TB margins."""
-  DECSET(DECLRMM)
-  DECSLRM(left, right)
-  DECSTBM(top, bottom)
-  return esctypes.Rect(left, top, right, bottom)
-
-def reset_all_margins():
-  """Reset the LR and TB margins."""
-  DECRESET(DECLRMM)
-  DECSTBM()

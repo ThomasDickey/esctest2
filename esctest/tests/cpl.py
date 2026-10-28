@@ -1,7 +1,7 @@
-import escargs
 import esccmd
+import margins
 from escutil import AssertEQ, GetCursorPosition, GetScreenSize, vtLevel
-from esctypes import Point
+from esctypes import Point, Rect
 
 class CPLTests():
 
@@ -38,13 +38,19 @@ class CPLTests():
   def test_CPL_StopsAtTopLineWhenBegunAboveScrollRegion(cls):
     """When the cursor starts above the scroll region, CPL moves it up to the
     top of the screen."""
+    top = 4
+    left = 5
+    right = 10
+    bottom = 5
+    bounds = Rect(left, top, right, bottom)
     # Set a scroll region. This must be done first because DECSTBM moves the cursor to the origin.
-    esccmd.DECSTBM(4, 5)
+    esccmd.DECSTBM(top, bottom)
     esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 10)
+    esccmd.DECSLRM(left, right)
 
-    # Position the cursor below the scroll region
-    esccmd.CUP(Point(7, 3))
+    # Position the cursor above the scroll region
+    start = Point(left + 2, top - 1)
+    esccmd.CUP(start)
 
     # Move it up by a lot
     height = GetScreenSize().height()
@@ -52,7 +58,7 @@ class CPLTests():
 
     # Ensure it stopped at the top of the screen
     position = GetCursorPosition()
-    col = 5 if escargs.args.xterm_margin_opts & 4 else 1
+    col = margins.lr_with_cr(start, bounds)
     AssertEQ(position.y(), 1)
     AssertEQ(position.x(), col)
 
@@ -61,19 +67,25 @@ class CPLTests():
   def test_CPL_StopsAtTopMarginInScrollRegion(cls):
     """When the cursor starts within the scroll region, CPL moves it up to the
     top margin but no farther."""
+    top = 2
+    left = 5
+    right = 10
+    bottom = 4
+    bounds = Rect(left, top, right, bottom)
     # Set a scroll region. This must be done first because DECSTBM moves the cursor to the origin.
-    esccmd.DECSTBM(2, 4)
+    esccmd.DECSTBM(top, bottom)
     esccmd.DECSET(esccmd.DECLRMM)
-    esccmd.DECSLRM(5, 10)
+    esccmd.DECSLRM(left, right)
 
     # Position the cursor within the scroll region
-    esccmd.CUP(Point(7, 3))
+    start = Point(left + 2, top + 1)
+    esccmd.CUP(start)
 
     # Move it up by more than the height of the scroll region
     esccmd.CPL(99)
 
     # Ensure it stopped at the top of the scroll region.
     position = GetCursorPosition()
-    col = 5 if escargs.args.xterm_margin_opts & 1 else 1
-    AssertEQ(position.y(), 2)
+    col = margins.lr_with_cr(start, bounds)
+    AssertEQ(position.y(), top)
     AssertEQ(position.x(), col)

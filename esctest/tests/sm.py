@@ -1,8 +1,9 @@
 from esc import empty, LF, VT, FF
+import esc
 import escargs
 import esccmd
 import escio
-import esc
+import margins
 from escutil import AssertEQ
 from escutil import AssertScreenCharsInRectEqual
 from escutil import GetCursorPosition
@@ -116,6 +117,8 @@ class SMTests():
     left = 10
     right = 15
     bottom = 10
+    bounds = Rect(left, top, right, bottom)
+    # setup all margins on a filled-screen
     esccmd.DECALN()
     esccmd.DECSET(esccmd.DECLRMM)
     esccmd.DECSLRM(left, right)
@@ -128,37 +131,41 @@ class SMTests():
     AssertEQ(GetCursorPosition(), Point(col, 9))
 
     col = 20
-    esccmd.CUP(Point(col, 8))   # inside top/bottom, and after right
+    start = Point(col, 8)   # inside top/bottom, and after right
+    esccmd.CUP(start)
     escio.Write(code)
     if enabled:
-      col = col if (escargs.args.xterm_margin_opts & 4) else 1
+      col = margins.lr_with_cr(start, bounds)
       if escargs.args.xterm_version < 413:
         col = left
     AssertEQ(GetCursorPosition(), Point(col, 9))
 
     col = left + 2
-    esccmd.CUP(Point(col, 12))  # below bottom, and inside left/right
+    start = Point(col, 12)      # below bottom, and inside left/right
+    esccmd.CUP(start)
     escio.Write(code)
     if enabled:
-      col = left if (escargs.args.xterm_margin_opts & 1) else 1
+      col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, 13))
 
     col = left + 2
     row = top - 1
-    esccmd.CUP(Point(col, row)) # inside top/bottom, and inside left/right
+    start = Point(col, row)     # inside top/bottom, and inside left/right
+    esccmd.CUP(start)
     escio.Write(code)
     if enabled:
-      col = left if (escargs.args.xterm_margin_opts & 1) else 1
+      col = margins.lr_with_cr(Point(col, top), bounds)
     AssertEQ(GetCursorPosition(), Point(col, top))
 
     col = left + 2
     row = bottom - 1
-    esccmd.CUP(Point(col, row)) # above bottom, and inside left/right
+    start = Point(col, row)     # above bottom, and inside left/right
+    esccmd.CUP(start)
     escio.Write(code)
     escio.Write(code)
     escio.Write(code)
     if enabled:
-      col = left if (escargs.args.xterm_margin_opts & 1) else 1
+      col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, bottom))
     # last two rows of scroll region should be blank
     bounds = Rect(left, bottom - 1,
@@ -170,12 +177,13 @@ class SMTests():
 
     col = left + 2
     row = GetScreenSize().height() - 1
-    esccmd.CUP(Point(col, row)) # below bottom, and inside left/right
+    start = Point(col, row)     # below bottom, and inside left/right
+    esccmd.CUP(start)
     escio.Write(code)
     escio.Write(code)
     escio.Write(code)
     if enabled:
-      col = left if (escargs.args.xterm_margin_opts & 1) else 1
+      col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, GetScreenSize().height()))
     # no indexing should have taken place, bottom row should be nonblank
     bounds = Rect(left, GetScreenSize().height() - 1,
