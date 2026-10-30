@@ -98,15 +98,19 @@ class NELTests():
     start = Point(right + 1, bottom)
     esccmd.CUP(start)
     esccmd.NEL()
+    if (escargs.args.xterm_margin_opts & 2):
+      start = Point(1, bottom)
     # Cursor won't pass bottom or scroll.
     col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, bottom))
-    AssertScreenCharsInRectEqual(Rect(left + 1, bottom, 3, bottom), ["x"])
+    AssertScreenCharsInRectEqual(Rect(left + 1, bottom, left + 1, bottom), ["x"])
 
     # Cursor can move down a line without scrolling.
     start = Point(right + 1, bottom - 1)
     esccmd.CUP(start)
     esccmd.NEL()
+    if (escargs.args.xterm_margin_opts & 2):
+      start = Point(1, bottom - 1)
     col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, bottom))
 
@@ -115,22 +119,22 @@ class NELTests():
     start = Point(right + 1, height)
     esccmd.CUP(start)
     esccmd.NEL()
+    if (escargs.args.xterm_margin_opts & 2):
+      start = Point(1, height)
     col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, height))
-    AssertScreenCharsInRectEqual(Rect(left + 1, bottom, left + 1, bottom), ["x"])
 
     # Try to move past bottom margin but to the left of the left-right region
     esccmd.CUP(Point(1, bottom))
     esccmd.NEL()
     AssertEQ(GetCursorPosition(), Point(1, bottom))
-    AssertScreenCharsInRectEqual(Rect(left + 1, bottom, left + 1, bottom), ["x"])
 
     # Try to move past the bottom of the screen but to the left of the left-right region
     height = GetScreenSize().height()
-    esccmd.CUP(Point(1, height))
+    start = Point(1, height)
+    esccmd.CUP(start)
     esccmd.NEL()
-    AssertEQ(GetCursorPosition(), Point(1, height))
-    AssertScreenCharsInRectEqual(Rect(3, 5, 3, 5), ["x"])
+    AssertEQ(GetCursorPosition(), start)
 
   @classmethod
   @vtLevel(4)

@@ -176,6 +176,13 @@ the calculation from #334, set the following resource:
 To force xterm to use the calculation from #279, set the following resource:
   xterm*checksumExtension: 31
 
+--xterm-margin-opts[=mask]
+This corresponds to xterm's marginOptions resource, added in #413.  Bits in
+the mask are
+  1 = if within left/right margins, carriage return goes to left margin.
+  2 = if past right margin, carriage return goes to column 1.
+  4 = allow left/right margins to match outside top/bottom margins.
+
 --xterm-reverse-wrap[=patchnumber]
 The patch numbers are part of $XTERM_VERSION, allowing them to be scripted.
  * Xterm #380 amended the behavior of wrapping when moving the cursor backwards.

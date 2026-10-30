@@ -182,6 +182,8 @@ class SMTests():
     escio.Write(code)
     escio.Write(code)
     escio.Write(code)
+    if (escargs.args.xterm_margin_opts & 2):
+      start = Point(1, row)
     if enabled:
       col = margins.lr_with_cr(start, bounds)
     AssertEQ(GetCursorPosition(), Point(col, GetScreenSize().height()))

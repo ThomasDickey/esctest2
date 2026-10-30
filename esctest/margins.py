@@ -26,7 +26,10 @@ def lr_with_cr(point, bounds):
     if ((escargs.args.xterm_margin_opts & 4) or
         (bounds.bottom() == 0) or
         (row >= bounds.top() and row <= bounds.bottom())):
-      col = bounds.left()
+      if (escargs.args.xterm_margin_opts & 2) and (col > bounds.right()):
+        col = 1
+      else:
+        col = bounds.left()
     else:
       col = 1
   else:
