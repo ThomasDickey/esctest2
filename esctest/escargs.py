@@ -6,6 +6,7 @@ import argparse
 XTERM_WINOPS_ENABLED = "xtermWinopsEnabled"
 DISABLE_WIDE_CHARS = "disableWideChars"
 ALLOW_C2_CONTROLS = "allowC2Controls"
+ECMA48_SECTION9 = "ecma48section9"
 
 ACTION_RUN = "run"
 ACTION_LIST_KNOWN_BUGS = "list-known-bugs"
@@ -35,7 +36,8 @@ parser.add_argument("--options",
                     nargs="+",
                     choices=[XTERM_WINOPS_ENABLED,
                              DISABLE_WIDE_CHARS,
-                             ALLOW_C2_CONTROLS])
+                             ALLOW_C2_CONTROLS,
+                             ECMA48_SECTION9])
 parser.add_argument("--max-vt-level",
                     help="Do not run tests requiring a higher VT level than this.",
                     type=int,

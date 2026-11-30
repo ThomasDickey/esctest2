@@ -110,7 +110,7 @@ def AttachSideChannel(name):
 def RemoveSideChannel():
   escio.SetSideChannel(None)
 
-def CheckForKnownBug(name, method):
+def CheckForKnownBug(_name, method):
   return escutil.ReasonForKnownBugInMethod(method)
 
 def RunTest(name, method):

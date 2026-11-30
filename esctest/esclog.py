@@ -1,4 +1,3 @@
-#!/usr/bin/python2.7
 import escargs
 
 LOG_ERROR = 1

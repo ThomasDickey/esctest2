@@ -33,9 +33,17 @@ def Shutdown():
 
 def Write(s, sideChannelOk=True):
   """Low-level write to the terminal, while writing the same data to a debugging "side-channel" file."""
+  encoded = escoding.to_binary_literal(s)
   if sideChannelOk and gSideChannel is not None:
-    gSideChannel.write(escoding.to_binary(s))
-  stdout_fd.write(escoding.to_binary(s))
+    gSideChannel.write(encoded)
+  stdout_fd.write(encoded)
+
+def WriteControl(s, sideChannelOk=True):
+  """Low-level write to the terminal, while writing the same data to a debugging "side-channel" file."""
+  encoded = escoding.to_binary_control(s)
+  if sideChannelOk and gSideChannel is not None:
+    gSideChannel.write(encoded)
+  stdout_fd.write(encoded)
 
 def SetSideChannel(filename):
   """Open a side-channel if a filename is given, otherwise close it."""
@@ -144,7 +152,7 @@ def WriteAPC(params, bel=False, requestsReport=False):
     terminator = ST()
   sequence = APC() + "".join(str_params) + terminator
   LogDebug("Send sequence: " + sequence.replace(ESC, "<ESC>"))
-  Write(sequence, sideChannelOk=not requestsReport)
+  WriteControl(sequence, sideChannelOk=not requestsReport)
 
 def WriteOSC(params, bel=False, requestsReport=False):
   """Write an OSC control string to the terminal."""
@@ -156,11 +164,11 @@ def WriteOSC(params, bel=False, requestsReport=False):
     terminator = ST()
   sequence = OSC() + joined_params + terminator
   LogDebug("Send sequence: " + sequence.replace(ESC, "<ESC>"))
-  Write(sequence, sideChannelOk=not requestsReport)
+  WriteControl(sequence, sideChannelOk=not requestsReport)
 
 def WriteDCS(introducer, params):
   """Write a DCS control string to the terminal."""
-  Write(DCS() + introducer + params + ST())
+  WriteControl(DCS() + introducer + params + ST())
 
 def StringifyCSIsubParam(param):
   """Convert a CSI subparameter list to string."""
@@ -200,7 +208,7 @@ def WriteCSI(prefix="", params=[], intermediate="", final="", requestsReport=Fal
   joined_params = ";".join(str_params)
   sequence = CSI() + prefix + joined_params + intermediate + final
   LogDebug("Send sequence: " + sequence.replace(ESC, "<ESC>"))
-  Write(sequence, sideChannelOk=not requestsReport)
+  WriteControl(sequence, sideChannelOk=not requestsReport)
 
   return list(map(lambda x: x, params))
 

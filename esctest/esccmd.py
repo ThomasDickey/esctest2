@@ -203,7 +203,7 @@ def SCOSC():
 
 def APC():
   """Application Program Command."""
-  escio.Write(escio.APC())
+  escio.WriteControl(escio.APC())
 
 def CBT(Pn=None):
   """Move cursor back by Pn tab stops or to left margin. Default is 1."""
@@ -335,15 +335,15 @@ def DCH(Ps=None):
 
 def DCS():
   """Device control string. Prefixes various commands."""
-  escio.Write(escio.DCS())
+  escio.WriteControl(escio.DCS())
 
 def DECALN():
   """Write test pattern."""
-  escio.Write(ESC + "#8")
+  escio.WriteControl(ESC + "#8")
 
 def DECBI():
   """Index left, scrolling region right if cursor at margin."""
-  escio.Write(ESC + "6")
+  escio.WriteControl(ESC + "6")
 
 def DECCARA(top, left, bottom, right, sgr):
   """Change attributes in rectangle."""
@@ -372,7 +372,7 @@ def DECDHL(x):
   """Double-width, double-height line.
      x = 3: top half
      x = 4: bottom half"""
-  escio.Write(ESC + "#" + str(x))
+  escio.WriteControl(ESC + "#" + str(x))
 
 def DECDSR(Ps, Pid=None, suppressSideChannel=False):
   """Send device status request. Does not read response."""
@@ -389,7 +389,7 @@ def DECERA(Pt, Pl, Pb, Pr):
 
 def DECFI():
   """Forward index."""
-  escio.Write(ESC + "9")
+  escio.WriteControl(ESC + "9")
 
 def DECFRA(Pch, Pt, Pl, Pb, Pr):
   """Fill rectangle with Pch"""
@@ -401,7 +401,7 @@ def DECIC(Pn=None):
 
 def DECID():
   """Obsolete form of DA."""
-  escio.Write(escio.DECID())
+  escio.WriteControl(escio.DECID())
 
 def DECLFKC(Pn=None):
   """Enable local function function key control."""
@@ -415,7 +415,7 @@ def DECRARA(top, left, bottom, right, sgr):
 
 def DECRC():
   """Restore the cursor and resets various attributes."""
-  escio.Write(ESC + "8")
+  escio.WriteControl(ESC + "8")
 
 def DECRQCRA(Pid, Pp=None, rect=None):
   """Compute the checksum (16-bit sum of ordinals) in a rectangle."""
@@ -461,7 +461,7 @@ def DECSASD(Ps=None):
 
 def DECSC():
   """Saves the cursor."""
-  escio.Write(ESC + "7")
+  escio.WriteControl(ESC + "7")
 
 def DECSCA(Ps=None):
   """Turn on character protection if Ps is 1, off if 0."""
@@ -557,7 +557,7 @@ def EL(Ps=None):
 
 def EPA():
   """End protected area."""
-  escio.Write(escio.EPA())
+  escio.WriteControl(escio.EPA())
 
 def HPA(Pn=None):
   """Position the cursor at the Pn'th column. Default value is 1."""
@@ -570,7 +570,7 @@ def HPR(Pn=None):
 
 def HTS():
   """Set a horizontal tab stop."""
-  escio.Write(escio.HTS())
+  escio.WriteControl(escio.HTS())
 
 def HVP(point=None, row=None, col=None):
   """ Move cursor to |point| """
@@ -596,7 +596,7 @@ def IL(Pn=None):
 
 def IND():
   """Move cursor down one line."""
-  escio.Write(escio.IND())
+  escio.WriteControl(escio.IND())
 
 def ManipulateSelectionData(Pc="", Pd=None):
   params = ["52", Pc]
@@ -606,11 +606,11 @@ def ManipulateSelectionData(Pc="", Pd=None):
 
 def NEL():
   """Index plus carriage return."""
-  escio.Write(escio.NEL())
+  escio.WriteControl(escio.NEL())
 
 def PM():
   """Privacy message."""
-  escio.Write(escio.PM())
+  escio.WriteControl(escio.PM())
 
 def REP(Ps=None):
   """Repeat the preceding character |Ps| times. Undocumented default is 1."""
@@ -629,11 +629,11 @@ def ResetDynamicColor(c):
 
 def RI():
   """Move cursor up one line."""
-  escio.Write(escio.RI())
+  escio.WriteControl(escio.RI())
 
 def RIS():
   """Reset."""
-  escio.Write(ESC + "c")
+  escio.WriteControl(ESC + "c")
 
 def RM(Pm=None):
   """Reset mode."""
@@ -657,11 +657,11 @@ def SM_Title(Ps1, Ps2=None):
 
 def SOS():
   """Start of string."""
-  escio.Write(escio.SOS())
+  escio.WriteControl(escio.SOS())
 
 def SPA():
   """Start protected area."""
-  escio.Write(escio.SPA())
+  escio.WriteControl(escio.SPA())
 
 def SGR(*args):
   """Select graphic rendition. Params is an array of numbers."""
@@ -669,7 +669,7 @@ def SGR(*args):
 
 def ST():
   """String terminator."""
-  escio.Write(escio.ST())
+  escio.WriteControl(escio.ST())
 
 def SU(Ps=None):
   """Scroll up by |Ps| lines. Default value is 1."""

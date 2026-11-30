@@ -14,7 +14,7 @@ class ManipulateSelectionDataTests():
   @knownBug(terminal="iTerm2", reason="'OSC 52 ; ?' (query) not supported")
   @knownBug(terminal="iTerm2beta", reason="'OSC 52 ; ?' (query) not supported")
   def test_ManipulateSelectionData_default(cls):
-    s = escoding.to_binary("testing 123")
+    s = escoding.to_binary_literal("testing 123")
     esccmd.ManipulateSelectionData(Pd=base64.b64encode(s))
     esccmd.ManipulateSelectionData(Pd="?")
     r = escio.ReadOSC("52")
