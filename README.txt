@@ -132,16 +132,49 @@ The following options are supported:
   UTF-8 mode, as documented in vttest:
   https://invisible-island.net/vttest/manpage/vttest.html#h2-ENVIRONMENT
 
+* disableWideChars
+  This option indicates that wide character (that is, UTF-8) support is disabled
+  to note that 8-bit controls are expected to succeed.
+
+* ecma48section9
+  ECMA-48 section 9 says that 7-bit and 8-bit controls follow the rules laid out
+  in ECMA-35, but that problems may arise in a system combining these.   That is
+  the case for DEC hardware terminals (and xterm).  To remedy this problems, the
+  standard says that codes in the range 160 to 254  have the same meaning within
+  control sequences as 32 to 126.   Data which is not part of a control sequence
+  is not affected.  To test this feature, esctest will optionally map all of the
+  codes in 32 to 126 to the range 160 to 254.  This applies to bytes sent to the
+  terminal; responses are unaffected.
+
+  This feature of ECMA-48 was described by Paul Williams, with a diagram, in
+  https://www.vt100.net/emu/dec_ansi_parser
+  which cites X3.64 section 3.5.6 "Structure of Control Sequences", which is the
+  basis of VT100's.
+  
+  Haberman made a partial implementation (2005) of Williams' diagram in
+  https://github.com/haberman/vtparse
+  which ignores this aspect of ECMA-48 because it omits codes 160 to 254 (and as
+  a consequence, most of the error-handling states):
+  "Currently there is no explicit character set support.  I don't know enough
+  about the relevant standards to know if vtparse should have character set
+  support, or what that support would look like.  Suggestions along this vein
+  are very welcome!"
+
+  The state tables in xterm predate that (2002), as mentioned in
+  https://invisible-island.net/xterm/xterm.log.html#xterm_171
+  "modify parser tables to improve detection of malformed control sequences,
+  making xterm behave more like a real DEC terminal (patch by Paul Williams)."
+
+  Since patch #210 (2006), xterm optionally allows UTF-8 in the control strings
+  which set the window title.  That is inconsistent with ECMA-48, and will cause
+  a couple of tests to fail.
+
 * xtermWinopsEnabled
   This option indicates that xterm is configured to allow all window operations,
   some of which are off by default. The following X resources must be set before
   this option is used:
     xterm*disallowedWindowOps:
     xterm*allowWindowOps: true
-
-* disableWideChars
-  This option indicates that wide character (that is, UTF-8) support is disabled
-  to note that 8-bit controls are expected to succeed.
 
 --max-vt-level=level
 Tests are tagged with the VT level required for their execution. No test needing
